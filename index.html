@@ -7,7 +7,7 @@
 <meta name="description" content="Muebles Ideal: camas tapizadas y sofás fabricados a medida en Mariara, Carabobo. Envíos a Caracas, Maracay, Valencia y toda Venezuela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Karla:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600;1,700&display=swap">
 <style>
 /* Layout: taller de tapicería — foto grande del producto, texto sobrio, la tela y el color como protagonistas */
 :root {
@@ -515,6 +515,229 @@ footer img { animation: flotar 6s ease-in-out infinite; }
 .m-fotos button { flex: none; width: 58px; height: 58px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: rgba(255,255,255,.4); opacity: .75; }
 .m-fotos button[aria-current="true"] { border-color: #fff; opacity: 1; }
 .m-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; animation: none !important; box-shadow: none !important; border-radius: 0 !important; max-height: none !important; }
+
+/* ===== Cotizar paso a paso + carrito que termina en WhatsApp ===== */
+.carrito-top { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; margin-left: auto; margin-right: 8px; }
+.carrito-top svg { width: 22px; height: 22px; }
+.carrito-top b { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #d9572b; color: #fff; font: 600 .72rem/20px var(--font-display); text-align: center; }
+.carrito-top b[data-n="0"] { display: none; }
+.wz { display: flex; flex-direction: column; gap: 16px; padding: 18px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--bg); scroll-margin-top: 10px; }
+.wz-top { display: flex; flex-direction: column; gap: 8px; }
+.wz-paso { font: 500 .78rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.wz-barra { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.wz-barra i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 3px; transition: width .35s ease; }
+.wz-q { font-size: 1.15rem; text-transform: none; letter-spacing: 0; }
+.wz [data-paso]:not(.wz-on) { display: none !important; }
+.wz .grupo-l, .wz .pers-t, .wz #m-size-label { display: none; }
+.wz #m-pers { display: contents; }
+.wz .opts { gap: 10px !important; }
+.wz .opt { font-size: .98rem; padding: 14px 18px; border-radius: 14px; background: var(--surface); flex: 1 1 calc(50% - 10px); text-align: left; min-height: 54px; }
+.wz .color-opt { flex: 0 1 auto; }
+.wz .nota-op { font-size: .9rem; }
+.wz-nav { display: flex; gap: 10px; }
+.wz-nav .btn { flex: 1; }
+.wz-atras { max-width: 38%; white-space: nowrap; }
+.wz .m-form { gap: 14px; }
+.wz-res { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.wz-res img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; }
+.wz-res b { font-family: var(--font-display); font-weight: 500; }
+.wz-res ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: .86rem; color: var(--muted); line-height: 1.5; }
+.det-mueble { border-top: 1px solid var(--line); padding-top: 14px; }
+.det-mueble summary { cursor: pointer; font: 500 .9rem var(--font-display); color: var(--accent); list-style: none; }
+.det-mueble summary::-webkit-details-marker { display: none; }
+.det-mueble summary::after { content: " ▾"; }
+.det-mueble[open] summary::after { content: " ▴"; }
+.det-mueble > div { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; }
+.ped-precio { display: block; margin-top: 6px; font-family: var(--font-display); font-weight: 600; color: #c2521f; }
+.ped-precio small { font-weight: 400; color: var(--muted); }
+.ped-tot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 16px 2px 0; border-top: 1px solid var(--line); font-family: var(--font-display); }
+.ped-tot b { font-size: 1.35rem; font-weight: 600; }
+.ped-tot:empty { display: none; }
+.ent-opts .opt { flex: 1 1 calc(50% - 10px); padding: 14px; border-radius: 14px; font-size: .95rem; background: var(--surface); }
+.cnt-ped { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; margin-left: 6px; border-radius: 13px; background: #d9572b; color: #fff; font-size: .8rem; vertical-align: middle; }
+.btn-whatsapp { background: #25d366; color: #fff; font-weight: 600; letter-spacing: .02em; }
+.btn-whatsapp svg { width: 22px; height: 22px; fill: currentColor; }
+.btn-whatsapp:disabled { opacity: .55; cursor: not-allowed; }
+.ped-links { display: flex; justify-content: space-between; gap: 10px; }
+.ped-links button { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: .92rem; padding: 6px 0; }
+.ped-vacio { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ped-ok { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 26px 10px; }
+.ped-ok p { text-align: center; }
+.ped-ok .big { font-size: 2.4rem; line-height: 1; }
+@media (max-width: 520px) { .wz { padding: 14px; } .wz .opt { flex-basis: 100%; } .ent-opts .opt { flex-basis: 100%; } }
+
+/* =====================================================================
+   ESTILO TIENDA EN LÍNEA (blanco, naranja y gris oscuro)
+   ===================================================================== */
+:root {
+  --bg: #ffffff; --surface: #ffffff; --ink: #2e2e2e; --muted: #8b8b8b; --line: #ececec;
+  --accent: #e8571e; --accent-ink: #fff; --accent-soft: #fdeee6; --gold: #e8571e; --sage: #e8571e; --sage-soft: #fdeee6;
+  --wa: #e8571e; --wa-ink: #fff; --naranja: #e8571e; --cafe: #3b1505; --pie: #3c3836;
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif; --font-body: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --radius: 6px;
+}
+body { font-size: 15px; background: #fff; padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+p { text-align: left; }
+h1, h2, h3, h4 { font-weight: 400; }
+.btn { border-radius: 999px; font-weight: 500; letter-spacing: .02em; }
+.btn-primary, .btn-wa { background: var(--naranja); color: #fff; border-color: var(--naranja); }
+.btn-ghost, .btn-line { border-color: var(--naranja); color: var(--naranja); }
+.eyebrow { color: var(--naranja); }
+.fab, .pedido-fab { display: none !important; }
+/* animaciones de la versión anterior */
+.grid .card.nueva { animation: aparece .4s ease both !important; }
+.top { opacity: 1 !important; }
+footer .wrap { opacity: 1 !important; transform: none !important; }
+/* Encabezado */
+.nv-top { position: sticky; top: 0; z-index: 30; background: #fff !important; backdrop-filter: none; border-bottom: 1px solid #f0f0f0; }
+.nv-top .wrap { display: grid !important; grid-template-columns: 48px 1fr 48px; align-items: center; height: 60px; padding: 0 12px !important; max-width: none; }
+.nv-hamb { display: grid !important; place-items: center; width: 44px; height: 44px; border: 0 !important; background: none; color: #444; padding: 0 !important; cursor: pointer; }
+.nv-hamb svg { width: 24px; height: 24px; }
+.nv-brand { margin: 0 auto !important; justify-self: center; }
+.nv-brand img { height: 40px !important; width: auto; filter: none !important; }
+.nv-brand:hover img { transform: none; }
+.carrito-top { margin: 0 !important; justify-self: end; border: 0 !important; background: none !important; color: #333; }
+.carrito-top b { background: var(--naranja) !important; }
+/* Menú lateral */
+.nv-fondo { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); }
+.nav.nv-menu { position: fixed !important; top: 0; bottom: 0; left: 0; right: auto !important; z-index: 71; width: min(86vw, 360px); display: flex !important; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 0 0 20px; overflow-y: auto; transform: translateX(-105%); transition: transform .28s ease; border: 0; box-shadow: 8px 0 30px rgba(0,0,0,.18); }
+.nav.nv-menu.open { transform: none; }
+.nv-menu-top { position: relative; background: var(--cafe); color: #fff; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.nv-user { width: 48px; height: 48px; border: 2px solid #fff; background: var(--naranja); display: grid; place-items: center; border-radius: 4px; }
+.nv-user img { width: 30px; height: 30px; object-fit: contain; filter: brightness(0) invert(1); }
+.nv-x { position: absolute; right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); width: 40px; height: 40px; border: 0; background: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+.nv-login { color: #fff !important; font-size: .9rem !important; padding: 0 !important; border: 0 !important; text-decoration: none; }
+.nav .nv-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 15px 18px !important; border: 0; border-bottom: 1px solid #f1f1f1 !important; background: none; color: #333 !important; font: 500 .82rem var(--font-display) !important; letter-spacing: .04em; text-decoration: none; cursor: pointer; }
+.nav .nv-item::after { display: none !important; }
+.nv-item svg { width: 18px; height: 18px; flex: none; }
+.nv-tienda { font-weight: 700 !important; }
+.nv-flecha { margin-left: auto; font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.nv-prod[aria-expanded="true"] .nv-flecha { transform: rotate(90deg); }
+.nv-sub { display: flex; flex-direction: column; padding: 4px 0 10px 30px; border-bottom: 1px solid #f1f1f1; }
+.nv-sub button { text-align: left; padding: 9px 10px; border: 0; background: none; font: 400 .9rem var(--font-display); color: #444; cursor: pointer; }
+.nv-sub-t { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 10px; font: 700 .85rem var(--font-display); color: #333; }
+.nv-sub-t::before { content: ""; width: 14px; height: 10px; background: var(--naranja); border-radius: 2px; }
+.nv-sep { height: 10px; }
+.nav .nv-mini { border-bottom: 0 !important; font-weight: 400 !important; padding-block: 10px !important; }
+/* Portada */
+.hero { min-height: clamp(380px, 62vw, 720px) !important; background: #2a211c !important; }
+.hero-img { position: absolute !important; inset: 0; height: 100% !important; aspect-ratio: auto !important; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.15) 45%, rgba(0,0,0,.35)); }
+.hero .wrap { display: flex; align-items: center; justify-content: center; width: 100%; }
+.nv-hero { align-items: center; text-align: center; gap: 34px !important; padding-block: 40px; }
+.nv-hero h1 { color: #fff !important; text-transform: none !important; font-weight: 300 !important; font-size: clamp(2rem, 6vw, 3.4rem) !important; letter-spacing: 0 !important; line-height: 1.15; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.nv-hero h1 em { display: block; color: #fff !important; font-style: italic; font-weight: 700 !important; }
+.nv-pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px; border-radius: 999px; background: var(--naranja); color: #fff; text-decoration: none; font-weight: 500; font-size: .95rem; box-shadow: 0 6px 18px rgba(232,87,30,.35); }
+/* Banda "hecho a tu medida" */
+.nv-tend { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 26px 18px; max-width: 900px; margin: 0 auto; }
+.nv-chev { width: 60px; height: 60px; color: var(--naranja); }
+.nv-tend h2 { color: var(--naranja); font-size: clamp(1.3rem, 4.5vw, 2rem); font-weight: 500; letter-spacing: .02em; }
+.nv-tend p { font-size: .78rem; color: #555; line-height: 1.5; margin-top: 4px; }
+.nv-tend b { color: var(--naranja); font-weight: 600; }
+/* Franja de líneas (como las marcas) */
+.nv-marcas { border-block: 1px solid #f0f0f0; overflow-x: auto; scrollbar-width: none; }
+.nv-marcas::-webkit-scrollbar { display: none; }
+.nv-marcas-in { display: flex; gap: 34px; padding: 22px 20px; width: max-content; margin: 0 auto; }
+.nv-marcas button { border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #222; }
+.nv-marcas b { font: 600 1.35rem/1 var(--font-display); letter-spacing: .18em; }
+.nv-marcas small { font-size: .62rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+/* Catálogo: carrusel de tarjetas */
+#catalogo { padding-block: 34px 44px !important; background: #fafafa !important; border: 0 !important; }
+#catalogo .section-head { align-items: center; text-align: center; margin: 0 auto 22px; }
+#catalogo .section-head .lead, #lineas, #catalogo .filters, #count { display: none !important; }
+#catalogo h2 { font-size: 1.4rem !important; font-weight: 500; }
+.nv-carru { position: relative; }
+#grid-catalogo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 78%); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 6px 4px 16px; scrollbar-width: none; }
+#grid-catalogo::-webkit-scrollbar { display: none; }
+#grid-catalogo .card { scroll-snap-align: center; }
+@media (min-width: 760px) { #grid-catalogo { grid-auto-columns: calc((100% - 48px) / 4); } }
+.nv-flec { position: absolute; top: 40%; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ddd; background: #fff; color: #666; font-size: 1.3rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.nv-flec.izq { left: -6px; } .nv-flec.der { right: -6px; }
+.card { border: 0 !important; border-radius: 4px !important; box-shadow: 0 2px 14px rgba(0,0,0,.07); background: #fff; animation: none !important; }
+.card .ph { aspect-ratio: 1 / 1 !important; background: #fff !important; }
+.card .ph img { object-fit: contain !important; padding: 10px; }
+.card .tag { background: var(--naranja) !important; color: #fff !important; border-radius: 3px !important; }
+.card .body { padding: 10px 14px 0 !important; gap: 6px !important; }
+.card-linea { color: #9a9a9a !important; text-transform: none !important; letter-spacing: 0 !important; font-size: .78rem !important; margin: 0 !important; }
+.card h3 { font-size: .95rem !important; font-weight: 400 !important; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card h3 a { text-decoration: none; color: #333; }
+.card-precio { color: var(--naranja) !important; font-weight: 400 !important; font-size: .85rem !important; margin: 0 !important; }
+.nv-vista { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px -14px 0; padding: 10px 0 12px; border-top: 1px solid #f0f0f0; color: #888; text-decoration: none; font-size: .78rem; }
+.nv-vista svg { width: 18px; height: 18px; }
+.ver-mas { margin-top: 22px !important; }
+/* Envíos nacional */
+.nv-nacional { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 34px 20px; max-width: 720px; margin: 0 auto; background: #f7f7f7; }
+.nv-nac-num { font: italic 300 5.5rem/0.9 var(--font-display); color: transparent; -webkit-text-stroke: 2px var(--naranja); }
+.nv-nac-t { display: flex; flex-direction: column; color: var(--naranja); font-style: italic; }
+.nv-nac-t span { font-size: 1.3rem; font-weight: 600; }
+.nv-nac-t b { font-size: 1.9rem; font-weight: 700; line-height: 1.05; }
+.nv-nac-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.nv-nac-chips a { padding: 7px 16px; border-radius: 999px; background: #c9c3c0; color: #fff; text-decoration: none; font-size: .82rem; font-weight: 500; }
+.nv-nac-chips a:hover { background: var(--naranja); }
+.nv-nac-p { grid-column: 1 / -1; text-align: center; font-size: .82rem; color: #777; margin-top: 8px; }
+/* Instagram */
+.nv-ig { max-width: 900px; margin: 0 auto; padding: 26px 0 0; }
+.nv-ig-card { display: grid; grid-template-columns: 70px 1fr 26px; gap: 14px; align-items: center; padding: 0 18px 16px; text-decoration: none; color: #222; }
+.nv-ig-av { width: 70px; height: 70px; border-radius: 50%; padding: 3px; background: conic-gradient(#f9a825, #e1306c, #833ab4, #f9a825); display: grid; place-items: center; }
+.nv-ig-av img { width: 100%; height: 100%; border-radius: 50%; background: #fff; object-fit: contain; padding: 10px; border: 2px solid #fff; }
+.nv-ig-tx { display: flex; flex-direction: column; line-height: 1.3; }
+.nv-ig-tx b { font-weight: 600; } .nv-ig-tx small { color: #888; }
+.nv-ig-logo { width: 24px; height: 24px; color: #e1306c; align-self: start; }
+.nv-ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.nv-ig-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* Otras secciones con el mismo estilo */
+.band { padding-block: 44px !important; }
+.section-head h2, .about-copy h2 { font-size: clamp(1.3rem, 4vw, 2rem) !important; font-weight: 500 !important; }
+.about { background: #fff !important; }
+.values h4, .step h3 { color: var(--naranja); }
+.step-img b { background: var(--naranja) !important; color: #fff !important; }
+.ofertas { background: var(--cafe) !important; color: #fff; }
+.ofertas h2, .ofertas p, .ofertas li { color: #fff !important; }
+.ofertas .eyebrow { color: #ffb08f !important; }
+.chip[aria-pressed="true"] { background: var(--naranja) !important; color: #fff !important; border-color: var(--naranja) !important; }
+.nv-q { flex: 1 1 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid #ddd; font: inherit; font-size: 16px; margin-bottom: 6px; }
+.panel { background: #fff !important; }
+#grid-panel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important; }
+/* Pie oscuro */
+.nv-pie { background: var(--pie) !important; color: #fff !important; }
+.nv-pie-in { max-width: 1100px; margin: 0 auto; padding: 46px 22px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 34px 28px; }
+.nv-pie-logo { width: min(320px, 80%); height: auto; grid-column: 1 / -1; margin-bottom: 30px; }
+.nv-pie-col { display: flex; flex-direction: column; gap: 8px; }
+.nv-pie-col h4 { color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 1rem !important; font-weight: 600 !important; margin: 0 0 4px !important; }
+.nv-pie-col a { color: #d6d2cf !important; text-decoration: none; font-size: .85rem; }
+.nv-pie-col a::after { display: none !important; }
+.nv-pie-redes > div { display: flex; gap: 10px; }
+.nv-pie-redes a { width: 40px; height: 40px; border: 1.5px solid #fff; border-radius: 50%; display: grid; place-items: center; color: #fff !important; }
+.nv-pie-redes svg { width: 18px; height: 18px; }
+.nv-pie-legal { grid-column: 1 / -1; border-top: 1px solid #5a5450; padding-top: 18px; font-size: .75rem; color: #b8b2ae; }
+/* Barra inferior fija */
+.nv-barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; background: #fff; border-top: 1px solid #eee; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 16px rgba(0,0,0,.05); }
+.nv-barra > a, .nv-barra > button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; color: #999; text-decoration: none; font: 400 .66rem var(--font-display); cursor: pointer; padding: 4px 0; }
+.nv-barra svg { width: 22px; height: 22px; }
+.nv-barra .on { color: var(--naranja); }
+.nv-barra .nv-centro { justify-self: center; width: 46px; height: 46px; border-radius: 50%; background: #2f2f2f; color: #fff; display: grid; place-items: center; margin-bottom: 4px; padding: 0; }
+.nv-barra .nv-centro svg { width: 20px; height: 20px; }
+.nv-barra b { position: absolute; top: -2px; left: calc(50% + 6px); min-width: 16px; height: 16px; border-radius: 8px; background: var(--naranja); color: #fff; font: 600 .6rem/16px var(--font-display); text-align: center; padding: 0 4px; }
+.nv-barra b[data-n="0"] { display: none; }
+body.lock .nv-barra { display: none; }
+/* Carrito y ficha con los mismos colores */
+.cnt-ped { background: var(--naranja) !important; }
+.btn-whatsapp { background: var(--naranja) !important; }
+.ped-precio { color: var(--naranja) !important; }
+.cajon-in { background: #fff !important; }
+.ped-item { background: #fff !important; border-radius: 6px !important; }
+.wz { background: #fafafa !important; border-radius: 8px !important; }
+.wz-barra i { background: var(--naranja) !important; }
+.wz .opt { border-radius: 8px !important; }
+.opt[aria-pressed="true"] { border-color: var(--naranja) !important; background: var(--accent-soft) !important; }
+.price { color: var(--naranja); }
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .nv-barra { display: none; }
+  .nv-nacional { margin-block: 30px; border-radius: 8px; }
+}
+#nv-pie-cats { display: flex; flex-direction: column; gap: 8px; }
+.sonido { background: var(--naranja) !important; color: #fff !important; border: 0 !important; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -525,47 +748,56 @@ footer img { animation: flotar 6s ease-in-out infinite; }
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
 </svg>
 
-<header class="top">
+<header class="top nv-top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Muebles Ideal, inicio"><img src="logo-mark.png" alt="Muebles Ideal" width="48" height="44"></a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
-    <nav class="nav" id="nav">
-      <a href="#catalogo-completo">Catálogo</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#envios">Envíos</a>
-      <a href="#ofertas">Ofertas</a>
-      <a href="#contacto">Contacto</a>
-      <a class="btn btn-wa" href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener">Contáctanos</a>
-    </nav>
+    <button class="menu-btn nv-hamb" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="brand nv-brand" href="#inicio" aria-label="Muebles Ideal, inicio"><img src="logo-naranja.png" alt="Muebles Ideal" width="150" height="57"></a>
+    <button type="button" class="carrito-top" id="carrito-top" aria-label="Ver mi carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg><b id="carrito-n" data-n="0">0</b></button>
   </div>
 </header>
+<div class="nv-fondo" id="nv-fondo" hidden></div>
+<nav class="nav nv-menu" id="nav" aria-label="Menú">
+  <div class="nv-menu-top">
+    <span class="nv-user"><img src="logo-mark.png" alt=""></span>
+    <button type="button" class="nv-x" id="nv-x" aria-label="Cerrar menú">×</button>
+    <a href="#ofertas" class="nv-login">Club Muebles Ideal · Registrarme</a>
+  </div>
+  <button type="button" class="nv-item nv-tienda" data-nv-cat="todos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>TIENDA POR CATEGORÍAS</button>
+  <a class="nv-item" href="#nosotros">¿QUIÉNES SOMOS?</a>
+  <button type="button" class="nv-item nv-prod" id="nv-prod" aria-expanded="false">PRODUCTOS <span class="nv-flecha">›</span></button>
+  <div class="nv-sub" id="nv-sub" hidden></div>
+  <a class="nv-item" href="#envios">ENVÍOS A TODO EL PAÍS</a>
+  <a class="nv-item" href="#proceso">CÓMO TRABAJAMOS</a>
+  <a class="nv-item" href="#contacto">CONTÁCTANOS</a>
+  <a class="nv-item" href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener">ATENCIÓN AL CLIENTE</a>
+  <div class="nv-sep"></div>
+  <button type="button" class="nv-item nv-mini" id="nv-carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/></svg><span>MI CARRITO (<span id="nv-carrito-n">0</span>)</span></button>
+  <a class="nv-item nv-mini" href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>SÍGUENOS EN INSTAGRAM</a>
+</nav>
 
 <main>
   <section class="hero" id="inicio">
     <img class="hero-img" src="portada-sala.jpg" alt="Sala luminosa con un sofá gris claro de tres puestos con chaise, cojines blancos y una mesa de centro" width="1280" height="768" fetchpriority="high">
     <div class="wrap">
-      <div class="hero-copy">
-        <span class="eyebrow">Fabricantes en Mariara, Carabobo</span>
-        <h1>Soñado por otros, <em>diseñado por nosotros.</em></h1>
-        <p class="lead">Camas tapizadas y sofás hechos a tu medida. Tú eliges el modelo, la tela y el color; nosotros lo fabricamos y te lo llevamos a casa.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
-          <a class="btn btn-ghost" href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">Pedir cotización</a>
-        </div>
-        <div class="seals">
-          <span class="seal"><svg><use href="#i-check"/></svg>Hecho a medida</span>
-          <span class="seal"><svg><use href="#i-check"/></svg>Fabricación propia</span>
-          <span class="seal"><svg><use href="#i-check"/></svg>Envíos a todo el país</span>
-        </div>
+      <div class="hero-copy nv-hero">
+        <h1>Soñado por otros,<em>diseñado por nosotros</em></h1>
+        <a class="nv-pill" href="#catalogo">Explorar colección <span aria-hidden="true">›</span></a>
       </div>
     </div>
   </section>
 
-  <section class="band" id="catalogo" style="background: var(--surface); border-block: 1px solid var(--line)">
+  <section class="nv-tend">
+    <svg class="nv-chev" viewBox="0 0 60 60" aria-hidden="true"><path d="M6 6 L52 30 L6 54" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter"/></svg>
+    <div><h2>HECHO A TU MEDIDA</h2><p>En <b>Muebles Ideal</b> diseñamos y fabricamos camas tapizadas y sofás en nuestro taller de Mariara. Tú eliges el <b>modelo, la tela y el color</b>; nosotros lo hacemos y te lo llevamos a casa.</p></div>
+  </section>
+  <section class="nv-marcas" aria-label="Nuestras líneas">
+    <div class="nv-marcas-in" id="nv-marcas"></div>
+  </section>
+  <section class="band" id="catalogo">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Catálogo · Los más vendidos primero</span>
-        <h2>¿Qué estás buscando?</h2>
+        <span class="eyebrow">Los más vendidos</span>
+        <h2>Nuestros muebles</h2>
         <p class="lead">Todos nuestros modelos se fabrican en el tamaño que necesites: individual, matrimonial, queen o king. Elige la línea que va contigo.</p>
       </div>
       <div class="lineas" id="lineas"></div>
@@ -573,11 +805,25 @@ footer img { animation: flotar 6s ease-in-out infinite; }
         <div id="chips-main" style="display:contents"></div>
         <span class="count" id="count"></span>
       </div>
-      <div class="grid" id="grid-catalogo"></div>
-      <div class="ver-mas"><button type="button" class="btn btn-primary" id="ver-mas" aria-expanded="false" aria-controls="grid-catalogo">VER MÁS</button></div>
+      <div class="nv-carru"><button type="button" class="nv-flec izq" data-carru="-1" aria-label="Anterior">‹</button><div class="grid" id="grid-catalogo"></div><button type="button" class="nv-flec der" data-carru="1" aria-label="Siguiente">›</button></div>
+      <div class="ver-mas"><button type="button" class="btn btn-primary" id="ver-mas" aria-expanded="false" aria-controls="grid-catalogo">VER CATÁLOGO COMPLETO</button></div>
     </div>
   </section>
 
+  <section class="nv-nacional">
+    <div class="nv-nac-num">24</div>
+    <div class="nv-nac-t"><span>Estados</span><b>Envíos a nivel Nacional</b></div>
+    <div class="nv-nac-chips"><a href="#envios">Caracas</a><a href="#envios">Maracay</a><a href="#envios">Valencia</a><a href="#envios">Barquisimeto</a><a href="#envios">Todo el país</a></div>
+    <p class="nv-nac-p">Salimos desde nuestra fábrica en Mariara, Carabobo.</p>
+  </section>
+  <section class="nv-ig">
+    <a class="nv-ig-card" href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener">
+      <span class="nv-ig-av"><img src="logo-mark.png" alt=""></span>
+      <span class="nv-ig-tx"><b>camas_ideal2020</b><span>Muebles Ideal</span><small>Camas y sofás a tu medida · Mariara</small></span>
+      <svg class="nv-ig-logo" aria-hidden="true"><use href="#i-ig"/></svg>
+    </a>
+    <div class="nv-ig-grid" id="nv-ig-grid"></div>
+  </section>
   <section class="band about" id="nosotros">
     <div class="wrap">
       <div class="video-box">
@@ -721,47 +967,48 @@ footer img { animation: flotar 6s ease-in-out infinite; }
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>
-      <img src="logo-v.png" alt="Muebles Ideal" width="138" height="92">
-      <p class="slogan">Soñado por otros, diseñado por nosotros.</p>
-    </div>
-    <div><h4>Productos</h4><ul><li><a href="#catalogo" data-go="camas">Camas</a></li><li><a href="#catalogo" data-go="sofas">Sofás</a></li><li><a href="#catalogo-completo">Catálogo completo</a></li></ul></div>
-    <div><h4>Ayuda</h4><ul><li><a href="#envios">Envíos y tarifas</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#contacto">Asesoría</a></li></ul></div>
-    <div><h4>Envíos</h4><ul><li>Caracas</li><li>Maracay</li><li>Valencia</li><li>Todo el país*</li></ul></div>
-    <div><h4>Contacto</h4><ul><li>Mariara, Carabobo</li></ul>
-      <div class="redes" style="margin-top: 20px">
-        <a href="https://wa.me/584149442672" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-        <a href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg><use href="#i-ig"/></svg></a>
-        <a href="https://www.tiktok.com/@muebles.y.camas.i" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg><use href="#i-tt"/></svg></a>
-        <a href="https://www.facebook.com/share/1CLPTUJma5/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg><use href="#i-fb"/></svg></a>
-      </div>
-    </div>
-    <p class="legal"><span>© 2026 Muebles Ideal. Todos los derechos reservados.</span><span>*Envíos al resto del país con cargo adicional.</span></p>
+<footer class="nv-pie">
+  <div class="nv-pie-in">
+    <img class="nv-pie-logo" src="logo-blanco.png" alt="Muebles Ideal" width="480" height="182">
+    <div class="nv-pie-col"><h4>¿Quiénes somos?</h4><a href="#nosotros">Nuestra fábrica en Mariara</a></div>
+    <div class="nv-pie-col"><h4>Productos</h4><div id="nv-pie-cats"></div></div>
+    <div class="nv-pie-col"><h4>Envíos</h4><a href="#envios">Caracas</a><a href="#envios">Maracay</a><a href="#envios">Valencia</a><a href="#envios">Todo el país</a></div>
+    <div class="nv-pie-col"><h4>Contáctanos</h4><a href="#contacto">Solicitudes</a></div>
+    <div class="nv-pie-col"><h4>Atención al cliente</h4><a href="https://wa.me/584149442672" target="_blank" rel="noopener">WhatsApp 0414-944-2672</a></div>
+    <div class="nv-pie-col nv-pie-redes"><h4>Síguenos</h4><div>
+      <a href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://www.facebook.com/share/1CLPTUJma5/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="https://www.tiktok.com/@muebles.y.camas.i" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      <a href="https://wa.me/584149442672" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div></div>
+    <p class="nv-pie-legal">© 2026 Muebles Ideal · Mariara, Carabobo. Envíos al resto del país con cargo adicional.</p>
   </div>
 </footer>
+<nav class="nv-barra" aria-label="Accesos rápidos">
+  <a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Inicio</span></a>
+  <button type="button" id="nv-buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar</span></button>
+  <button type="button" class="nv-centro" data-nv-cat="todos" aria-label="Catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="6" r="1.9"/><circle cx="12" cy="6" r="1.9"/><circle cx="18" cy="6" r="1.9"/><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/><circle cx="6" cy="18" r="1.9"/><circle cx="12" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9"/></g></svg></button>
+  <button type="button" id="nv-barra-carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/></svg><b id="nv-barra-n" data-n="0">0</b><span>Carrito</span></button>
+  <a href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+</nav>
 
 <a class="fab" href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <div class="toast" id="toast" hidden></div>
-<button type="button" class="pedido-fab" id="pedido-fab" hidden aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H20l-2 8H7.4l-2.6-12H2V0h4.4l.8 4Z" transform="translate(0 0)"/></svg>Mi pedido <b id="pedido-n">0</b></button>
+<button type="button" class="pedido-fab" id="pedido-fab" hidden aria-label="Ver mi carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H20l-2 8H7.4l-2.6-12H2V0h4.4l.8 4Z" transform="translate(0 0)"/></svg>Mi carrito <b id="pedido-n">0</b></button>
 <div class="cajon" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedido-t" hidden>
   <div class="cajon-bg" data-cerrar-pedido></div>
   <div class="cajon-in">
-    <div class="cajon-top"><h2 id="pedido-t">Mi pedido</h2><button class="close" style="position:static" data-cerrar-pedido aria-label="Cerrar">×</button></div>
+    <div class="cajon-top"><h2 id="pedido-t">Tu carrito <span class="cnt-ped" id="pedido-cnt">0</span></h2><button class="close" style="position:static" data-cerrar-pedido aria-label="Cerrar">×</button></div>
     <div class="cajon-body">
       <div id="ped-lista"></div>
-      <button type="button" class="btn btn-line" id="ped-mas">+ AGREGAR OTRO MUEBLE</button>
+      <div class="ped-tot" id="ped-total"></div>
+      <p class="note" id="ped-total-nota" style="margin-top:-8px"></p>
       <form class="m-form" id="ped-form" novalidate>
-        <span class="sub">Tus datos para la cotización</span>
-        <div class="two">
-          <div class="field"><label for="p-nom">Nombre</label><input id="p-nom" autocomplete="name" placeholder="Tu nombre"></div>
-          <div class="field"><label for="p-email">Correo electrónico</label><input id="p-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>
+        <span class="sub">¿Cómo lo quieres recibir? <b aria-hidden="true" style="color:#b08a55">*</b></span>
+        <div class="opts ent-opts" id="ped-ent">
+          <button type="button" class="opt" data-ent="Retiro en fábrica (Mariara)" aria-pressed="false">🏭 Lo retiro en la fábrica (Mariara)</button>
+          <button type="button" class="opt" data-ent="Delivery" aria-pressed="false">🚚 Delivery hasta mi casa</button>
         </div>
-        <div class="two">
-          <div class="field"><label for="p-tel">Teléfono (opcional)</label><input id="p-tel" type="tel" autocomplete="tel" placeholder="0414-0000000"></div>
-          <div class="field"><label for="p-ciudad">Ciudad</label><input id="p-ciudad" placeholder="Ej. Caracas"></div>
-        </div>
+        <p class="nota-op" id="p-ent-nota" hidden></p>
         <div class="field" id="p-dir-box" hidden><label for="p-dir">Dirección de entrega</label><input id="p-dir" autocomplete="street-address" placeholder="Urbanización, calle, edificio o casa, punto de referencia">
           <div class="mapa-box">
             <span class="mapa-t">Ubicación en el mapa <small>(opcional)</small></span>
@@ -769,10 +1016,20 @@ footer img { animation: flotar 6s ease-in-out infinite; }
             <input id="p-mapa" inputmode="url" placeholder="Pega aquí el enlace de tu ubicación">
           </div>
         </div>
-        <button class="btn btn-wa" type="submit" id="p-enviar">ENVIAR SOLICITUD</button>
+        <span class="sub">Tus datos</span>
+        <div class="two">
+          <div class="field"><label for="p-nom">Nombre <b aria-hidden="true" style="color:#b08a55">*</b></label><input id="p-nom" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="field"><label for="p-ciudad">Ciudad <b aria-hidden="true" style="color:#b08a55">*</b></label><input id="p-ciudad" autocomplete="address-level2" placeholder="Ej. Maracay"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="p-tel">Teléfono (opcional)</label><input id="p-tel" type="tel" autocomplete="tel" placeholder="0414-0000000"></div>
+          <div class="field"><label for="p-email">Correo (opcional)</label><input id="p-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>
+        </div>
+        <button class="btn btn-whatsapp" type="submit" id="p-enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>FINALIZAR PEDIDO POR WHATSAPP</button>
         <p class="estado" id="p-estado" role="status" hidden></p>
-        <p class="note">Recibirás una sola cotización con todos los muebles de tu pedido.</p>
+        <p class="note">Se abre WhatsApp con tu pedido ya escrito: solo toca <b>Enviar</b>. Te respondemos con el precio final y el tiempo de entrega.</p>
       </form>
+      <div class="ped-links"><button type="button" id="ped-mas">Seguir viendo el catálogo</button><button type="button" id="ped-vaciar">Vaciar carrito</button></div>
     </div>
   </div>
 </div>
@@ -785,6 +1042,7 @@ footer img { animation: flotar 6s ease-in-out infinite; }
       <button class="close panel-close" id="panel-close" aria-label="Cerrar catálogo">×</button>
     </div>
     <div class="filters" role="group" aria-label="Filtrar catálogo completo">
+      <input type="search" id="nv-q" class="nv-q" placeholder="Buscar: cama queen, sofá, bouclé…" aria-label="Buscar en el catálogo">
       <div id="chips-panel" style="display:contents"></div>
       <span class="count" id="panel-count"></span>
     </div>
@@ -981,7 +1239,8 @@ function card(p){
     <div class="body">
       ${p.linea && LINEAS[p.linea] ? `<span class="card-linea">Línea ${LINEAS[p.linea].nombre}</span>` : `<span class="card-linea">${(catDe(p) || { nombre: "Muebles" }).nombre}</span>`}
       <h3><a href="#p-${p.id}">${p.nombre}</a></h3>
-      ${(() => { const d = precioDesde(p), x = d ? "Desde " + fmt(d) : (p.precio !== "" && p.precio != null ? fmt(p.precio) : ""); return x ? `<span class="card-precio">${x}</span>` : ""; })()}
+      ${(() => { const d = precioDesde(p), x = d ? "Desde " + fmt(d) : (p.precio !== "" && p.precio != null ? fmt(p.precio) : ""); return `<span class="card-precio">${x || "Precio a consultar"}</span>`; })()}
+      <a class="nv-vista" href="#p-${p.id}" aria-label="Ver ${p.nombre}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Vista</a>
     </div>
   </article>`;
 }
@@ -989,7 +1248,7 @@ function card(p){
 
 const gridCat = document.getElementById("grid-catalogo");
 let chips = [];
-const VISIBLES = 3;
+const VISIBLES = 12;
 const btnMas = document.getElementById("ver-mas");
 const enVitrina = () => PRODUCTOS.filter(p => catVisible(p.cat));
 const ordenadosLista = () => [...enVitrina().filter(p => p.destacado), ...enVitrina().filter(p => !p.destacado)];
@@ -1018,8 +1277,10 @@ function pintarChips(){
   chips.forEach(c => c.addEventListener("click", () => filtrar(c.dataset.f)));
   pchips.forEach(c => c.addEventListener("click", () => filtrarPanel(c.dataset.pf)));
 }
+const sinAcento = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function filtrarPanel(f){
-  const lista = porCat(f);
+  const q = sinAcento(($("nv-q") || {}).value || "").trim();
+  const lista = porCat(f).filter(p => !q || q.split(/\s+/).every(w => sinAcento(`${p.nombre} ${p.desc} ${p.tela || ""} ${(catDe(p) || {}).nombre || ""} ${p.linea && LINEAS[p.linea] ? LINEAS[p.linea].nombre : ""}`).includes(w)));
   gridPanel.innerHTML = lista.map(card).join("");
   [...gridPanel.children].forEach((el, i) => { el.classList.add("nueva"); el.style.animationDelay = `${i * 50}ms, ${-i * 1.4}s, ${-i * 1.4}s`; });
   pchips.forEach(c => c.setAttribute("aria-pressed", c.dataset.pf === f));
@@ -1256,7 +1517,7 @@ function faltante(){
   if (q) return q;
   if (conTela(actual) && !elec.tela) return { id: "tela", label: "Tela y color del mueble" };
   if (fam(actual) === "sofas" && elec.cojines && elec.cojines.startsWith("Sí") && !elec.cojin) return { id: "cojin", label: "Tela y color de los cojines" };
-  return preguntasDe(actual).find(q => q.requerida && (!q.si || q.si(elec)) && !elec[q.id]);
+  return preguntasDe(actual).find(q => q.id !== "entrega" && q.requerida && (!q.si || q.si(elec)) && !elec[q.id]);
 }
 function piezas(){
   if (fam(actual) !== "camas" || !elec.vivienda) return "";
@@ -1394,10 +1655,31 @@ document.getElementById("copy-mail").addEventListener("click", () => {
   });
 })();
 
-/* Menú móvil */
+/* Menú lateral (como una tienda en línea) */
 const nav = document.getElementById("nav"), mb = document.getElementById("menu-btn");
-mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); }));
+function menu(on){ nav.classList.toggle("open", on); $("nv-fondo").hidden = !on; mb.setAttribute("aria-expanded", on); document.body.classList.toggle("lock", on || !panel.hidden || !modal.hidden); }
+mb.addEventListener("click", () => menu(!nav.classList.contains("open")));
+$("nv-x").addEventListener("click", () => menu(false)); $("nv-fondo").addEventListener("click", () => menu(false));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu(false)));
+$("nv-prod").addEventListener("click", () => { const o = $("nv-sub").hidden; $("nv-sub").hidden = !o; $("nv-prod").setAttribute("aria-expanded", o); });
+$("nv-carrito").addEventListener("click", () => { menu(false); abrirPedido(); });
+$("nv-barra-carrito").addEventListener("click", () => abrirPedido());
+$("nv-buscar").addEventListener("click", () => { verCategoria("todos"); setTimeout(() => $("nv-q").focus(), 60); });
+function verCategoria(f){ menu(false); filtroActual = f; if (panel.hidden) { history.pushState(null, "", "#catalogo-completo"); abrirPanel(); } filtrarPanel(f); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-nv-cat]"); if (b) verCategoria(b.dataset.nvCat); });
+$("nv-q").addEventListener("input", () => filtrarPanel(filtroActual));
+function pintarMenuCats(){
+  const hay = new Set(enVitrina().map(p => p.cat));
+  const cats = CATEGORIAS.filter(c => c.visible !== false && hay.has(c.id));
+  const lin = Object.entries(LINEAS).filter(([k]) => enVitrina().some(p => p.linea === k));
+  $("nv-sub").innerHTML = cats.map(c => `<button type="button" data-nv-cat="${c.id}">${escHtml(c.nombre)}</button>`).join("") + (lin.length ? `<span class="nv-sub-t">Líneas de camas</span>` + lin.map(([k, l]) => `<button type="button" data-nv-cat="${k}">Línea ${escHtml(l.nombre)}</button>`).join("") : "");
+  $("nv-pie-cats").innerHTML = cats.map(c => `<a href="#catalogo-completo" data-nv-cat="${c.id}">${escHtml(c.nombre)}</a>`).join("");
+  $("nv-marcas").innerHTML = (lin.length ? lin.map(([k, l]) => `<button type="button" data-nv-cat="${k}"><b>${escHtml(l.nombre.toUpperCase())}</b><small>Línea de camas</small></button>`) : []).concat(cats.map(c => `<button type="button" data-nv-cat="${c.id}"><b>${escHtml(c.nombre.toUpperCase())}</b><small>Ver modelos</small></button>`)).join("");
+  const fotos = enVitrina().filter(p => p.img && !/^data:/.test(p.img)).slice(0, 6);
+  $("nv-ig-grid").innerHTML = fotos.map(p => `<a href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener"><img src="${escHtml(resolverImgNv(p.img))}" alt="${escHtml(p.nombre)}" loading="lazy"></a>`).join("");
+}
+const resolverImgNv = src => /^(https?:|img\/)/.test(src) ? src : IMG_BASE + src;
+document.querySelectorAll("[data-carru]").forEach(b => b.addEventListener("click", () => { const g = $("grid-catalogo"); g.scrollBy({ left: +b.dataset.carru * g.clientWidth * .85, behavior: "smooth" }); }));
 
 /* Formulario → mensaje de WhatsApp */
 const sel = document.getElementById("f-producto");
@@ -1480,7 +1762,7 @@ async function enviarCotizacion(campos, asunto, respuesta, registro, op = {}){
     : Promise.reject(new Error("sin emailjs"));
   const [r1, r2] = await Promise.allSettled([guardar, avisar]);
   if (r1.status === "rejected" && r2.status === "rejected") throw new Error("envio");
-  if (window.emailjs) {
+  if (window.emailjs && emailOk(campos.email || "")) {
     try { await conLimite(emailjs.send(EMAILJS.service, EMAILJS.plantillaCliente, { email: campos.email, name: campos.name, asunto_cliente: asuntoCliente, titulo, mensaje_cliente: mensajeCliente, resumen_html: filasHtml(paraCliente), foto, modelo: modeloFoto }), 15000); } catch (e) {}
   }
 }
@@ -1675,8 +1957,8 @@ function fotoCorreo(it){
   const nombre = f.replace(/^img\//, "");
   return TIENDA_URL + (it.fi ? nombre : "email-" + nombre);
 }
-async function enviarPedido(items, cli, btn, est, textoBtn){
-  const orden = numeroOrden(), n = items.length, piezasTot = items.reduce((a, x) => a + x.cantidad, 0);
+async function enviarPedido(items, cli, btn, est, textoBtn, op = {}){
+  const orden = op.orden || numeroOrden(), n = items.length, piezasTot = items.reduce((a, x) => a + x.cantidad, 0);
   const vv = it => id => ({ "m-nom": cli.nom, "m-email": cli.email, "m-tel": cli.tel, "m-ciudad": cli.ciudad, "m-dir": cli.dir, "m-mapa": cli.mapa, "m-medida": it.medida || "" })[id] || "";
   const pares = [["Teléfono", cli.tel || "No indicado"], ["Ciudad", cli.ciudad || "No indicada"]], regItems = [];
   let ordenUnica = "";
@@ -1700,9 +1982,10 @@ async function enviarPedido(items, cli, btn, est, textoBtn){
   const resumen = items.map(x => `${x.cantidad} × ${x.nombre}`).join(", ");
   const base = n === 1 ? (({ orden: _o, ...r }) => r)(regItems[0]) : { modelo: `Pedido: ${resumen}`, tamano: `${piezasTot} muebles` };
   const data = Object.assign(base, { nombre: cli.nom, email: cli.email, telefono: cli.tel, ciudad: cli.ciudad, origen: n > 1 ? "pedido" : "ficha", orden,
-    entrega: entregas.join(" / "), direccion: delivery ? cli.dir : "", mapa: delivery ? cli.mapa : "", cantidad: piezasTot, items: regItems });
+    entrega: entregas.join(" / "), direccion: delivery ? cli.dir : "", mapa: delivery ? cli.mapa : "", cantidad: piezasTot, items: regItems, canal: "whatsapp", totalEstimado: op.total || 0 });
   const asunto = n > 1 ? `Nuevo pedido ${orden}: ${piezasTot} muebles — ${cli.nom}` : `Nueva cotización ${orden}: ${items[0].cantidad > 1 ? items[0].cantidad + " × " : ""}${items[0].nombre} — ${cli.nom}`;
   const texto = n > 1 ? `tu pedido de ${piezasTot} muebles` : items[0].cantidad > 1 ? `${items[0].cantidad} unidades de ${items[0].nombre}` : "";
+  if (op.soloGuardar) return enviarCotizacion({ name: cli.nom, email: cli.email, Modelo: items[0].nombre }, asunto, null, { col: "cotizaciones", data }, { pares, texto, foto: fotoCorreo(items[0]) || TIENDA_URL + "logo-v.png" }).then(() => true);
   return procesar(btn, est, { name: cli.nom, email: cli.email, Modelo: items[0].nombre }, asunto, textoBtn, { col: "cotizaciones", data }, { pares, texto, foto: fotoCorreo(items[0]) || TIENDA_URL + "logo-v.png" });
 }
 function pasarDatos(){
@@ -1717,23 +2000,19 @@ $("m-agregar").addEventListener("click", () => {
   const nom = actual.nombre; cerrar();
   aviso(`${CANT > 1 ? CANT + " × " : ""}${nom} agregado a tu pedido`);
 });
-document.getElementById("m-form").addEventListener("submit", async e => {
+/* La ficha ya no envía: agrega al carrito y abre el carrito */
+document.getElementById("m-form").addEventListener("submit", e => {
   e.preventDefault();
-  if (!actual) return;
-  const v = id => document.getElementById(id).value.trim(), est = document.getElementById("m-estado");
-  if (!validarEleccion(est)) return;
-  if (CARRITO.length) { CARRITO.push(capturar()); guardarCarrito(); pasarDatos(); cerrar(); abrirPedido(); return; }
-  if (elec.entrega === "Delivery" && !v("m-dir")) { estado(est, "error", "Escribe la dirección de entrega para calcular el delivery."); $("m-dir").focus(); return; }
-  if (!validar(document.getElementById("m-nom"), document.getElementById("m-email"), est)) return;
-  await enviarPedido([capturar()], { nom: v("m-nom"), email: v("m-email"), tel: v("m-tel"), ciudad: v("m-ciudad"), dir: v("m-dir"), mapa: v("m-mapa") },
-    document.getElementById("m-enviar"), est, "SOLICITAR COTIZACIÓN");
+  if (!actual || !validarEleccion($("m-estado"))) return;
+  CARRITO.push(capturar()); guardarCarrito();
+  cerrar(); abrirPedido();
 });
 
 /* Cajón "Mi pedido" */
 function resumenItem(it){
   const e = it.elec;
   return [it.talla || (fam(it) === "camas" ? "Tamaño por definir" : "Medidas por definir"), e.tela ? e.tela + (e.telaNombre ? " · " + e.telaNombre : "") : "",
-    e.lado, e.gavetas, e.accesorios && e.accesorios.length ? e.accesorios.join(", ") : "", e.entrega].filter(Boolean).join(" · ");
+    e.lado, e.gavetas, e.soporte ? e.soporte + (e.colorPatas ? " " + e.colorPatas.toLowerCase() : "") : "", e.accesorios && e.accesorios.length ? e.accesorios.join(", ") : ""].filter(Boolean).join(" · ");
 }
 /* Foto del mueble en el pedido: la que eligió el cliente; si el pedido es antiguo, la principal del catálogo */
 function fotoDeItem(it){
@@ -1742,21 +2021,60 @@ function fotoDeItem(it){
   const p = PRODUCTOS.find(x => x.id === it.pid), lista = p ? (p.fotos && p.fotos.length ? p.fotos : [p.img]).filter(Boolean) : [];
   return lista[0] || "";
 }
+/* Precio estimado de un mueble del carrito (por unidad) y si falta algo por cotizar */
+function precioItem(it){
+  return conItem(it, () => {
+    const unit = precioTalla(actual, talla) || (actual.precio !== "" && actual.precio != null && !tablaCama(actual) ? +actual.precio || 0 : 0);
+    const acc = elec.accesorios || [], extra = acc.reduce((a, x) => a + (PRECIOS_EXTRA[x] || 0), 0);
+    const pend = !unit || acc.some(x => !PRECIOS_EXTRA[x]) || (elec.gavetas && elec.gavetas !== "Sin gavetas") || talla === "Medida especial";
+    return { unit: unit ? unit + extra : 0, pend };
+  });
+}
+function totalEstimado(items){ let t = 0, pend = false; (items || CARRITO).forEach(it => { const p = precioItem(it); t += p.unit * it.cantidad; if (p.pend) pend = true; }); return { t, pend }; }
+let ENTREGA = ""; try { ENTREGA = localStorage.getItem("mi-entrega") || ""; } catch (e) {}
 function pintarPedido(){
   const L = $("ped-lista"), tot = totalPiezas();
+  $("pedido-cnt").textContent = tot;
   L.innerHTML = CARRITO.length ? CARRITO.map((it, i) => {
-    const img = fotoDeItem(it) || IMG_BASE + "logo-mark.png";
-    return `<div class="ped-item" style="margin-bottom:10px"><img src="${escHtml(img)}" alt=""><div><h3>${escHtml(it.nombre)}</h3><p>${escHtml(resumenItem(it))}</p>
+    const img = fotoDeItem(it) || IMG_BASE + "logo-mark.png", pr = precioItem(it);
+    const precio = pr.unit ? fmt(pr.unit * it.cantidad) + (it.cantidad > 1 ? ` <small>(${fmt(pr.unit)} c/u)</small>` : "") + (pr.pend ? ` <small>+ por cotizar</small>` : "") : `<small>Precio por confirmar</small>`;
+    return `<div class="ped-item" style="margin-bottom:10px"><img src="${escHtml(img)}" alt=""><div><h3>${escHtml(it.nombre)}</h3><p>${escHtml(resumenItem(it))}</p><span class="ped-precio">${precio}</span>
       <div class="fila-ped"><div class="stepper"><button type="button" data-ped-menos="${i}" aria-label="Uno menos">−</button><output>${it.cantidad}</output><button type="button" data-ped-mas="${i}" aria-label="Uno más">+</button></div>
       <button type="button" class="ped-quitar" data-ped-quitar="${i}">Quitar</button></div></div></div>`; }).join("")
-      + `<p class="ped-total">${CARRITO.length} modelo${CARRITO.length === 1 ? "" : "s"} · ${tot} mueble${tot === 1 ? "" : "s"} en total</p>`
-    : `<p class="ped-vacio">Tu pedido está vacío. Elige un mueble del catálogo y toca <b>Agregar a mi pedido</b>.</p>`;
+    : `<div class="ped-vacio"><p class="ped-vacio">Tu carrito está vacío por ahora.</p><button type="button" class="btn btn-wa" data-explorar>EXPLORAR CATÁLOGO</button></div>`;
   const cambia = (i, d) => { CARRITO[i].cantidad = Math.max(1, Math.min(20, CARRITO[i].cantidad + d)); guardarCarrito(); pintarPedido(); };
   L.querySelectorAll("[data-ped-menos]").forEach(b => b.addEventListener("click", () => cambia(+b.dataset.pedMenos, -1)));
   L.querySelectorAll("[data-ped-mas]").forEach(b => b.addEventListener("click", () => cambia(+b.dataset.pedMas, 1)));
   L.querySelectorAll("[data-ped-quitar]").forEach(b => b.addEventListener("click", () => { CARRITO.splice(+b.dataset.pedQuitar, 1); guardarCarrito(); pintarPedido(); }));
-  $("p-dir-box").hidden = !CARRITO.some(x => x.elec.entrega === "Delivery");
+  const ex = L.querySelector("[data-explorar]"); if (ex) ex.addEventListener("click", () => { cerrarPedido(); abrirPanel(); });
+  const T = totalEstimado();
+  $("ped-total").innerHTML = CARRITO.length ? `<span>Total estimado</span><b>${T.t ? fmt(T.t) : "Por confirmar"}</b>` : "";
+  $("ped-total-nota").hidden = !CARRITO.length;
+  $("ped-total-nota").textContent = !CARRITO.length ? "" : (T.pend ? "Hay opciones que se cotizan aparte. " : "") + (ENTREGA === "Delivery" ? (ENVIO_GRATIS ? "El delivery va gratis por promoción." : "No incluye el delivery: te lo indicamos por WhatsApp.") : "Precio aproximado: te confirmamos el precio final por WhatsApp.");
+  $("ped-form").hidden = !CARRITO.length; $("ped-vaciar").hidden = !CARRITO.length;
+  document.querySelectorAll("#ped-ent .opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.ent === ENTREGA));
+  $("p-dir-box").hidden = ENTREGA !== "Delivery";
+  $("p-ent-nota").hidden = !ENTREGA;
+  $("p-ent-nota").textContent = ENTREGA === "Delivery" ? (ENVIO_GRATIS ? "¡Despacho gratis por promoción vigente!" : "El costo del delivery depende de tu ciudad.") : ENTREGA ? "Retiras tu pedido en nuestro taller en Mariara, Carabobo." : "";
   $("p-enviar").disabled = !CARRITO.length;
+}
+document.querySelectorAll("#ped-ent .opt").forEach(b => b.addEventListener("click", () => { ENTREGA = b.dataset.ent; try { localStorage.setItem("mi-entrega", ENTREGA); } catch (e) {} pintarPedido(); if (ENTREGA === "Delivery") $("p-dir").focus({ preventScroll: true }); }));
+$("ped-vaciar").addEventListener("click", () => { if (!confirm("¿Vaciar el carrito?")) return; CARRITO = []; guardarCarrito(); pintarPedido(); });
+$("carrito-top").addEventListener("click", () => abrirPedido());
+/* Mensaje de WhatsApp con todo el pedido */
+function textoWA(items, cli, orden){
+  const L = ["¡Hola Muebles Ideal! 👋 Quiero cotizar este pedido:", ""];
+  items.forEach((it, i) => conItem(it, () => {
+    L.push(`*${items.length > 1 ? (i + 1) + ". " : ""}${actual.nombre}*${it.cantidad > 1 ? " × " + it.cantidad : ""}`);
+    camposItem(it).filter(([k]) => !["Modelo", "Categoría", "Línea", "Cargos adicionales"].includes(k)).forEach(([k, v]) => L.push(`• ${k}: ${valorTexto(v)}`));
+    L.push(`• Foto: ${TIENDA_URL}#p-${actual.id}`, "");
+  }));
+  const T = totalEstimado(items), del = cli.entrega === "Delivery";
+  L.push(`🚚 Entrega: ${cli.entrega}${del && ENVIO_GRATIS ? " (gratis por promoción)" : ""}`);
+  if (del) { L.push(`📍 Dirección: ${cli.dir}`); if (/^https?:\/\//.test(cli.mapa)) L.push(`🗺️ Ubicación: ${cli.mapa}`); }
+  L.push(`💵 Total estimado: ${T.t ? fmt(T.t) : "por confirmar"}${T.pend ? " + lo que se cotiza aparte" : ""}${del && !ENVIO_GRATIS ? " (sin el delivery)" : ""}`);
+  L.push("", `👤 ${cli.nom} · ${cli.ciudad}`, `🧾 Pedido N° ${orden}`);
+  return L.join("\n");
 }
 let volverPed = null;
 function abrirPedido(){
@@ -1781,16 +2099,117 @@ $("ped-mas").addEventListener("click", () => { cerrarPedido(); abrirPanel(); });
 $("ped-form").addEventListener("submit", async e => {
   e.preventDefault();
   if (!CARRITO.length) return;
-  const v = id => $(id).value.trim(), est = $("p-estado"), conDir = !$("p-dir-box").hidden;
-  if (conDir && !v("p-dir")) { estado(est, "error", "Escribe la dirección de entrega para calcular el delivery."); $("p-dir").focus(); return; }
-  if (!validar($("p-nom"), $("p-email"), est)) return;
-  const ok = await enviarPedido(CARRITO.slice(), { nom: v("p-nom"), email: v("p-email"), tel: v("p-tel"), ciudad: v("p-ciudad"), dir: conDir ? v("p-dir") : "", mapa: conDir ? v("p-mapa") : "" },
-    $("p-enviar"), est, "ENVIAR SOLICITUD");
-  if (ok) { CARRITO = []; guardarCarrito(); const keep = est.textContent; pintarPedido(); est.hidden = false; est.textContent = keep; }
+  const v = id => $(id).value.trim(), est = $("p-estado");
+  const falla = (t, id) => { estado(est, "error", t); if (id) { $(id).setAttribute("aria-invalid", "true"); $(id).focus(); } };
+  ["p-nom", "p-ciudad", "p-dir", "p-email"].forEach(id => $(id).removeAttribute("aria-invalid"));
+  if (!ENTREGA) { falla("Elige cómo quieres recibir tu pedido: retiro en la fábrica o delivery."); $("ped-ent").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (ENTREGA === "Delivery" && !v("p-dir")) return falla("Escribe la dirección de entrega.", "p-dir");
+  if (!v("p-nom")) return falla("Escribe tu nombre.", "p-nom");
+  if (!v("p-ciudad")) return falla("Escribe tu ciudad.", "p-ciudad");
+  if (v("p-email") && !emailOk(v("p-email"))) return falla("Revisa tu correo o déjalo en blanco (es opcional).", "p-email");
+  const items = CARRITO.map(it => Object.assign({}, it, { elec: Object.assign({}, it.elec, { entrega: ENTREGA }) }));
+  const cli = { nom: v("p-nom"), email: v("p-email"), tel: v("p-tel"), ciudad: v("p-ciudad"), dir: ENTREGA === "Delivery" ? v("p-dir") : "", mapa: ENTREGA === "Delivery" ? v("p-mapa") : "", entrega: ENTREGA };
+  const orden = numeroOrden(), url = waLink(textoWA(items, cli, orden)), T = totalEstimado(items);
+  const movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const win = movil ? null : window.open("", "_blank");
+  const btn = $("p-enviar"); btn.disabled = true; btn.lastChild.textContent = "ABRIENDO WHATSAPP…";
+  try { await conLimite(enviarPedido(items, cli, btn, est, "", { orden, soloGuardar: true, total: T.t }), 7000); } catch (err) {}
+  CARRITO = []; guardarCarrito(); pintarPedido();
+  btn.disabled = false; btn.lastChild.textContent = "FINALIZAR PEDIDO POR WHATSAPP";
+  $("ped-lista").innerHTML = `<div class="ped-ok"><span class="big">✅</span><h3>¡Listo, ${escHtml(cli.nom)}!</h3><p>Tu pedido <b>N° ${orden}</b> ya está escrito en WhatsApp. Solo toca <b>Enviar</b> y te respondemos con el precio final.</p>
+    <a class="btn btn-whatsapp" href="${escHtml(url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Si no se abrió, toca aquí</a></div>`;
+  if (win && !win.closed) win.location.href = url; else location.href = url;
 });
+/* ===== COTIZAR PASO A PASO (una pregunta por pantalla) ===== */
+const WZ = { i: 0, pasos: [] };
+(function prepararPasos(){
+  const info = modal.querySelector(".sheet-info"), form = $("m-form");
+  const tallaBox = $("m-sizes").parentElement, featBox = $("m-feat").parentElement, specBox = $("m-specs").closest("table").parentElement;
+  const wz = document.createElement("div"); wz.className = "wz"; wz.id = "wz";
+  wz.innerHTML = `<div class="wz-top"><span class="wz-paso" id="wz-paso"></span><div class="wz-barra"><i id="wz-barra"></i></div></div><h3 class="wz-q" id="wz-q"></h3><div id="wz-cuerpo" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="wz-nav" id="wz-nav"><button type="button" class="btn btn-line wz-atras" id="wz-atras">← Atrás</button><button type="button" class="btn btn-wa" id="wz-sig">Siguiente →</button></div><p class="estado" id="wz-estado" role="status" hidden></p>`;
+  form.before(wz);
+  const cuerpo = $("wz-cuerpo");
+  cuerpo.append(tallaBox, $("m-pers"), form);
+  tallaBox.dataset.paso = "talla"; $("m-medida-box").dataset.paso = "talla";
+  form.querySelector(".cant-row").dataset.paso = "cantidad";
+  // los datos personales ahora se piden en el carrito
+  [...form.children].forEach(el => { if (el.matches(".sub, .two, #m-dir-box") || (el.matches(".note") && el.querySelector("#m-wa"))) el.dataset.paso = "nunca"; });
+  const res = document.createElement("div"); res.id = "m-resumen"; res.dataset.paso = "resumen";
+  form.querySelector(".m-acciones").before(res);
+  form.querySelector(".m-acciones").dataset.paso = "resumen"; $("m-nota-pedido").dataset.paso = "resumen";
+  $("m-enviar").textContent = "AGREGAR AL CARRITO"; $("m-agregar").textContent = "AGREGAR Y SEGUIR VIENDO";
+  // características y especificaciones, plegadas al final
+  const det = document.createElement("details"); det.className = "det-mueble";
+  det.innerHTML = `<summary>Ver características y especificaciones</summary><div></div>`;
+  det.lastElementChild.append(featBox, specBox); info.append(det);
+  $("wz-sig").addEventListener("click", () => irPaso(+1));
+  $("wz-atras").addEventListener("click", () => irPaso(-1));
+  // avanzar solo al elegir una opción (como en una app)
+  cuerpo.addEventListener("click", e => {
+    if (!e.target.closest(".opt, .sw-item, .link-asesor")) return;
+    const k = (WZ.pasos[WZ.i] || {}).k;
+    setTimeout(() => { const p = WZ.pasos[WZ.i]; if (p && p.k === k && p.auto && p.auto() && p.ok()) irPaso(+1); }, 280);
+  });
+  $("m-medida").addEventListener("input", () => { $("wz-estado").hidden = true; });
+  $("m-sizes").addEventListener("click", () => setTimeout(aplicarPaso, 0));
+})();
+function pasosDe(){
+  const p = actual, F = fam(p), L = [];
+  L.push({ k: "talla", t: F === "camas" ? "¿De qué tamaño es tu colchón?" : "¿Qué medidas necesitas?",
+    ok: () => !!talla && (talla !== "Medida especial" || !!$("m-medida").value.trim()),
+    msg: () => talla === "Medida especial" ? "Escribe la medida que necesitas." : "Elige un tamaño para seguir.", auto: () => talla !== "Medida especial" });
+  preguntasDe(p).forEach(q => {
+    if (q.id === "entrega" || (q.si && !q.si(elec))) return;
+    L.push({ k: q.id, t: q.label.replace(/\s*\(puedes elegir varios\)/, "") + (q.multi ? " (opcional, puedes elegir varios)" : ""),
+      ok: () => !q.requerida || q.multi || !!elec[q.id], msg: () => "Elige una opción para seguir.", auto: () => !q.multi });
+  });
+  if (conTela(p)) L.push({ k: "tela", t: "Elige la tela y el color", ok: () => !!elec.tela, msg: () => "Toca “Elegir tela y color” y escoge uno, o toca “Prefiero que me asesoren”.", auto: () => true });
+  if (F === "sofas" && elec.cojines && elec.cojines.startsWith("Sí")) L.push({ k: "cojin", t: "Tela y color de tus cojines de regalo", ok: () => !!elec.cojin, msg: () => "Elige el color de los cojines o toca “Que combinen con el sofá”.", auto: () => true });
+  L.push({ k: "cantidad", t: "¿Cuántos necesitas?", ok: () => true, auto: () => false });
+  L.push({ k: "resumen", t: "¡Listo! Revisa tu mueble", ok: () => true, auto: () => false });
+  return L;
+}
+function aplicarPaso(){
+  if (!actual || !$("wz")) return;
+  WZ.pasos = pasosDe(); WZ.i = Math.max(0, Math.min(WZ.i, WZ.pasos.length - 1));
+  const p = WZ.pasos[WZ.i];
+  $("m-pers").querySelectorAll(".grupo").forEach(g => { g.dataset.paso = g.dataset.q; });
+  $("wz").querySelectorAll("[data-paso]").forEach(el => el.classList.toggle("wz-on", el.dataset.paso === p.k));
+  const f = $("m-form"); f.hidden = ![...f.querySelectorAll(".wz-on")].some(el => !el.hidden) && $("m-estado").hidden;
+  $("wz-paso").textContent = `Paso ${WZ.i + 1} de ${WZ.pasos.length}`;
+  $("wz-barra").style.width = ((WZ.i + 1) / WZ.pasos.length * 100) + "%";
+  $("wz-q").textContent = p.t;
+  $("wz-atras").style.visibility = WZ.i ? "visible" : "hidden";
+  $("wz-sig").hidden = p.k === "resumen";
+  $("wz-sig").textContent = (WZ.pasos[WZ.i + 1] || {}).k === "resumen" ? "Ver resumen →" : "Siguiente →";
+  $("wz-nav").style.marginTop = p.k === "resumen" ? "-6px" : "";
+  if (p.k === "resumen") pintarResumen();
+  if (p.k === "tela" || p.k === "cojin") { const bx = (p.k === "tela" ? pickTela : pickCojin).box, m = bx.querySelector(".tela-menu"); if (m && m.hidden && !elec[p.k]) bx.querySelector(".tela-btn").click(); }
+}
+function irPaso(d){
+  const p = WZ.pasos[WZ.i];
+  if (d > 0 && p && !p.ok()) { estado($("wz-estado"), "error", p.msg()); return; }
+  $("wz-estado").hidden = true; $("m-estado").hidden = true;
+  WZ.i += d; aplicarPaso();
+  const w = $("wz"); if (w && w.getBoundingClientRect().top < 0) w.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function pintarResumen(){
+  const it = capturar(), pr = precioItem(it), img = fotoDeItem(it) || IMG_BASE + "logo-mark.png";
+  const lineas = camposItem(it).filter(([k]) => !["Modelo", "Categoría", "Línea", "Precio", "Cargos adicionales"].includes(k)).map(([k, v]) => `<li>${escHtml(k)}: <b style="font-family:inherit;font-weight:600">${escHtml(valorTexto(v))}</b></li>`).join("");
+  $("m-resumen").innerHTML = `<div class="wz-res"><img src="${escHtml(img)}" alt=""><div><b>${escHtml(actual.nombre)}</b>${it.cantidad > 1 ? ` × ${it.cantidad}` : ""}<ul>${lineas}</ul>
+    <span class="ped-precio">${pr.unit ? fmt(pr.unit * it.cantidad) + (pr.pend ? " <small>+ por cotizar</small>" : "") + " <small>aprox.</small>" : "<small>Precio por confirmar</small>"}</span></div></div>`;
+  $("m-nota-pedido").textContent = CARRITO.length ? `Ya tienes ${CARRITO.length} mueble${CARRITO.length === 1 ? "" : "s"} en el carrito. Este se suma y al final envías todo junto por WhatsApp.` : "Al final, desde el carrito, nos envías todo por WhatsApp.";
+}
+/* Engancho la ficha: cada vez que se abre o cambia una opción se vuelve a mostrar el paso */
+{ const _r = renderPreguntas; renderPreguntas = function(){ _r(); aplicarPaso(); }; }
+{ const _a = abrir; abrir = function(id){ WZ.i = 0; _a(id); aplicarPaso(); }; }
+{ const _o = opciones; opciones = function(c, l, esColor){ _o(c, l, esColor); }; }
+botonesPedido = function(){};
+{ const _p = pintarFab; pintarFab = function(){ _p(); const n = totalPiezas(); ["carrito-n", "nv-barra-n"].forEach(id => { $(id).textContent = n; $(id).dataset.n = n; }); $("nv-carrito-n").textContent = n; }; }
 pintarFab();
 armar();
-pintarChips(); filtrar(filtroActual);
+pintarChips(); filtrar(filtroActual); try { pintarMenuCats(); } catch (e) {}
 
 /* ===== CATÁLOGO DESDE FIREBASE (lo que cambies en el panel admin) =====
    Si la base de datos está vacía o no responde, la página usa el catálogo incluido arriba. */
@@ -1832,7 +2251,7 @@ async function cargarCatalogo(){
         }));
       }
     }
-    renderLineas(); pintarChips(); filtrar(filtroActual);
+    renderLineas(); pintarChips(); filtrar(filtroActual); try { pintarMenuCats(); } catch (e) {}
     if (CARRITO.length) pintarPedido();
     if (!panel.hidden) filtrarPanel(filtroActual);
     if (location.hash.startsWith("#p-")) leerHash();
