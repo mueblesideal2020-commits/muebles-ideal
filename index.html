@@ -782,6 +782,14 @@ body.lock .nv-barra { display: none; }
 .aro-tabla > div { background: #fff; padding: 8px 10px; }
 .aro-tabla dt { font-size: .68rem; color: #9a9a9a; text-transform: uppercase; letter-spacing: .06em; }
 .aro-tabla dd { margin: 2px 0 0; font-size: .82rem; color: #333; }
+
+.cat-cargando { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .82rem; color: #888; margin: -6px 0 6px; text-align: center; }
+.cat-cargando[hidden] { display: none; }
+.cat-cargando i { width: 14px; height: 14px; border: 2px solid #e5e5e5; border-top-color: var(--naranja); border-radius: 50%; animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.nv-vacio { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 16px; text-align: center; }
+.nv-vacio p { text-align: center; color: #666; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -849,6 +857,7 @@ body.lock .nv-barra { display: none; }
         <div id="chips-main" style="display:contents"></div>
         <span class="count" id="count"></span>
       </div>
+      <p class="cat-cargando" id="cat-cargando" hidden><i></i>Cargando todos los modelos…</p>
       <div class="aro-esc" id="aro-esc"><div class="aro" id="aro"></div></div>
       <div class="aro-btns"><button type="button" class="aro-b" id="aro-prev" aria-label="Anterior">‹</button><div class="aro-info" id="aro-info" aria-live="polite"></div><button type="button" class="aro-b" id="aro-next" aria-label="Siguiente">›</button></div>
       <div class="aro-specs" id="aro-specs" aria-live="polite"></div>
@@ -1284,7 +1293,7 @@ function card(p){
   return `<article class="card">
     <a class="ph" href="#p-${p.id}" aria-label="Ver detalles de ${p.nombre}">${(() => { const t = p.destacado ? (fam(p) === "camas" ? "Más vendida" : "Más vendido") : p.tag; return t ? `<span class="tag">${t}</span>` : ""; })()}<img src="${p.img}" alt="${p.nombre}" loading="lazy">${(p.fotos || []).length > 1 ? `<span class="n-fotos" aria-label="${p.fotos.length} fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${p.fotos.length}</span>` : ""}</a>
     <div class="body">
-      ${p.linea && LINEAS[p.linea] ? `<span class="card-linea">Línea ${LINEAS[p.linea].nombre}</span>` : `<span class="card-linea">${(catDe(p) || { nombre: "Muebles" }).nombre}</span>`}
+      <span class="card-linea">${catCliente(p)}</span>
       <h3><a href="#p-${p.id}">${p.nombre}</a></h3>
       ${(() => { const d = precioDesde(p), x = d ? "Desde " + fmt(d) : (p.precio !== "" && p.precio != null ? fmt(p.precio) : ""); return `<span class="card-precio">${x || "Precio a consultar"}</span>`; })()}
       <a class="nv-vista" href="#p-${p.id}" aria-label="Ver ${p.nombre}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Vista</a>
@@ -1299,7 +1308,24 @@ const VISIBLES = 12;
 const btnMas = document.getElementById("ver-mas");
 const enVitrina = () => PRODUCTOS.filter(p => catVisible(p.cat));
 const ordenadosLista = () => [...enVitrina().filter(p => p.destacado), ...enVitrina().filter(p => !p.destacado)];
-const porCat = f => f === "todos" ? ordenadosLista() : ordenadosLista().filter(p => LINEAS[f] ? p.linea === f : p.cat === f);
+/* Categorías que ve el cliente (en este orden). Sofá y Sofá modular se separan por el nombre;
+   Baúl y Mesas de centro también se reconocen por el nombre si no tienen categoría propia. */
+const nomN = p => String(p.nombre || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const MENU_CATS = [
+  ["camas", "Camas", p => p.cat === "camas"],
+  ["camas-duplex", "Camas dúplex", p => p.cat === "camas-duplex"],
+  ["sofa-cama", "Sofá cama", p => p.cat === "sofa-cama"],
+  ["sofa", "Sofá", p => p.cat === "sofas" && !/modular/.test(nomN(p))],
+  ["sofa-modular", "Sofá modular", p => (p.cat === "sofas" || p.cat === "sofa-modular") && (/modular/.test(nomN(p)) || p.cat === "sofa-modular")],
+  ["poltronas", "Poltronas", p => p.cat === "poltronas"],
+  ["baul", "Baúl", p => p.cat === "baul" || p.cat === "bauls" || /\bbaul/.test(nomN(p))],
+  ["comedores", "Comedores", p => p.cat === "comedores"],
+  ["mesas-centro", "Mesas de centro", p => p.cat === "mesas-centro" || p.cat === "mesas-de-centro" || /mesa(s)? de centro/.test(nomN(p))],
+  ["muebles", "Muebles", p => p.cat === "muebles" || p.cat === "centros-entretenimiento"]
+];
+const catCliente = p => ((MENU_CATS.find(([, , f]) => f(p)) || [, (catDe(p) || { nombre: "Muebles" }).nombre])[1]);
+const MENU_F = Object.fromEntries(MENU_CATS.map(([k, , f]) => [k, f]));
+const porCat = f => f === "todos" ? ordenadosLista() : ordenadosLista().filter(p => MENU_F[f] ? MENU_F[f](p) : LINEAS[f] ? p.linea === f : p.cat === f);
 let filtroActual = "todos";
 function filtrar(f){
   filtroActual = f;
@@ -1314,9 +1340,7 @@ const panel = document.getElementById("panel"), gridPanel = document.getElementB
 let pchips = [];
 /* Filtros: Todos + categorías visibles que tienen productos + líneas de camas */
 function pintarChips(){
-  const hay = new Set(enVitrina().map(p => p.cat)), lineasUsadas = new Set(enVitrina().map(p => p.linea).filter(Boolean));
-  const ops = [["todos", "Todos"], ...CATEGORIAS.filter(c => c.visible !== false && hay.has(c.id)).map(c => [c.id, c.nombre]),
-    ...Object.entries(LINEAS).filter(([k]) => lineasUsadas.has(k)).map(([k, l]) => [k, l.nombre])];
+  const ops = [["todos", "Todos"], ...MENU_CATS.filter(([k]) => porCat(k).length).map(([k, n]) => [k, n])];
   if (!ops.some(([k]) => k === filtroActual)) filtroActual = "todos";
   const html = attr => ops.map(([k, n]) => `<button class="chip" ${attr}="${k}" aria-pressed="${k === filtroActual}">${n}</button>`).join("");
   $("chips-main").innerHTML = html("data-f"); $("chips-panel").innerHTML = html("data-pf");
@@ -1328,7 +1352,7 @@ const sinAcento = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]
 function filtrarPanel(f){
   const q = sinAcento(($("nv-q") || {}).value || "").trim();
   const lista = porCat(f).filter(p => !q || q.split(/\s+/).every(w => sinAcento(`${p.nombre} ${p.desc} ${p.tela || ""} ${(catDe(p) || {}).nombre || ""} ${p.linea && LINEAS[p.linea] ? LINEAS[p.linea].nombre : ""}`).includes(w)));
-  gridPanel.innerHTML = lista.map(card).join("");
+  gridPanel.innerHTML = lista.length ? lista.map(card).join("") : `<div class="nv-vacio"><p>Todavía no tenemos fotos de ${escHtml((MENU_CATS.find(([k]) => k === f) || [, "estos modelos"])[1].toLowerCase())} en la página, pero <b>sí los fabricamos</b>.</p><a class="nv-pill" href="https://wa.me/584149442672?text=${encodeURIComponent("Hola Muebles Ideal, quisiera información sobre " + ((MENU_CATS.find(([k]) => k === f) || [, "sus muebles"])[1]).toLowerCase())}" target="_blank" rel="noopener">Pregúntanos por WhatsApp ›</a></div>`;
   [...gridPanel.children].forEach((el, i) => { el.classList.add("nueva"); el.style.animationDelay = `${i * 50}ms, ${-i * 1.4}s, ${-i * 1.4}s`; });
   pchips.forEach(c => c.setAttribute("aria-pressed", c.dataset.pf === f));
   document.getElementById("panel-count").textContent = `${lista.length} modelos`;
@@ -1719,9 +1743,9 @@ function pintarMenuCats(){
   const hay = new Set(enVitrina().map(p => p.cat));
   const cats = CATEGORIAS.filter(c => c.visible !== false && hay.has(c.id));
   const lin = Object.entries(LINEAS).filter(([k]) => enVitrina().some(p => p.linea === k));
-  $("nv-sub").innerHTML = cats.map(c => `<button type="button" data-nv-cat="${c.id}">${escHtml(c.nombre)}</button>`).join("") + (lin.length ? `<span class="nv-sub-t">Líneas de camas</span>` + lin.map(([k, l]) => `<button type="button" data-nv-cat="${k}">Línea ${escHtml(l.nombre)}</button>`).join("") : "");
-  $("nv-pie-cats").innerHTML = cats.map(c => `<a href="#catalogo-completo" data-nv-cat="${c.id}">${escHtml(c.nombre)}</a>`).join("");
-  $("nv-marcas").innerHTML = (lin.length ? lin.map(([k, l]) => `<button type="button" data-nv-cat="${k}"><b>${escHtml(l.nombre.toUpperCase())}</b><small>Línea de camas</small></button>`) : []).concat(cats.map(c => `<button type="button" data-nv-cat="${c.id}"><b>${escHtml(c.nombre.toUpperCase())}</b><small>Ver modelos</small></button>`)).join("");
+  $("nv-sub").innerHTML = MENU_CATS.map(([k, n]) => `<button type="button" data-nv-cat="${k}">${escHtml(n)}</button>`).join("");
+  $("nv-pie-cats").innerHTML = MENU_CATS.map(([k, n]) => `<a href="#catalogo-completo" data-nv-cat="${k}">${escHtml(n)}</a>`).join("");
+  $("nv-marcas").innerHTML = MENU_CATS.filter(([k]) => porCat(k).length).map(([k, n]) => `<button type="button" data-nv-cat="${k}"><b>${escHtml(n.toUpperCase())}</b><small>${porCat(k).length} ${porCat(k).length === 1 ? "modelo" : "modelos"}</small></button>`).join("");
   const fotos = enVitrina().filter(p => p.img && !/^data:/.test(p.img)).slice(0, 6);
   $("nv-ig-grid").innerHTML = fotos.map(p => `<a href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener"><img src="${escHtml(resolverImgNv(p.img))}" alt="${escHtml(p.nombre)}" loading="lazy"></a>`).join("");
 }
@@ -1762,7 +1786,7 @@ const EMAILJS = {
 };
 let baseDatos = null;
 try {
-  if (window.firebase) { firebase.initializeApp(FIREBASE_CONFIG); baseDatos = firebase.firestore(); }
+  if (window.firebase) { firebase.initializeApp(FIREBASE_CONFIG); baseDatos = firebase.firestore(); try { baseDatos.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {} }
 } catch (e) { baseDatos = null; }
 try { if (window.emailjs) emailjs.init({ publicKey: EMAILJS.publicKey }); } catch (e) {}
 
@@ -2292,7 +2316,7 @@ function girarAro(){
   const k = frenteAro(), p = ARO.lista[k];
   el.querySelectorAll("a").forEach(a => a.classList.toggle("frente", +a.dataset.k === k));
   const d = precioDesde(p), x = d ? "Desde " + fmt(d) : (p.precio !== "" && p.precio != null ? fmt(p.precio) : "Precio a consultar");
-  $("aro-info").innerHTML = `<small>${escHtml(p.linea && LINEAS[p.linea] ? "Línea " + LINEAS[p.linea].nombre : (catDe(p) || { nombre: "Muebles" }).nombre)}</small><b>${escHtml(p.nombre)}</b><span>${x}</span><a href="#p-${p.id}">Ver y cotizar</a>`;
+  $("aro-info").innerHTML = `<small>${escHtml(catCliente(p))}</small><b>${escHtml(p.nombre)}</b><span>${x}</span><a href="#p-${p.id}">Ver y cotizar</a>`;
   pintarSpecsAro(p);
 }
 /* Especificaciones del mueble que está al frente del anillo */
@@ -2327,9 +2351,17 @@ const resolverImg = src => !src ? IMG_BASE + "hero-cama.jpg" : /^(data:|https?:|
 async function cargarCatalogo(){
   if (!baseDatos) return;
   try {
-    const [ps, ts, cf] = await conLimite(Promise.all([
-      baseDatos.collection("productos").get(), baseDatos.collection("telas").get(), baseDatos.collection("config").doc("general").get()
-    ]), 9000);
+    /* Sin límite de tiempo: con internet lento el catálogo completo (con fotos) tarda, y antes se cortaba a los 9 s
+       dejando solo los 13 modelos de respaldo. Mientras llega se muestran esos y un aviso. */
+    $("cat-cargando").hidden = false;
+    let r = null;
+    for (let intento = 0; intento < 3 && !r; intento++) {
+      try { r = await Promise.all([baseDatos.collection("productos").get(), baseDatos.collection("telas").get(), baseDatos.collection("config").doc("general").get()]); }
+      catch (e) { await new Promise(ok => setTimeout(ok, 3000 * (intento + 1))); }
+    }
+    $("cat-cargando").hidden = true;
+    if (!r) return;
+    const [ps, ts, cf] = r;
     if (cf.exists) {
       const c = cf.data();
       if (c.lineas) { Object.keys(LINEAS).forEach(k => delete LINEAS[k]); Object.assign(LINEAS, c.lineas); }
@@ -2365,7 +2397,8 @@ async function cargarCatalogo(){
     if (CARRITO.length) pintarPedido();
     if (!panel.hidden) filtrarPanel(filtroActual);
     if (location.hash.startsWith("#p-")) leerHash();
-  } catch (e) { /* sin conexión: se mantiene el catálogo incluido */ }
+  } catch (e) { console.warn(e); /* sin conexión: se mantiene el catálogo incluido */ }
+  finally { const c = $("cat-cargando"); if (c) c.hidden = true; }
 }
 cargarCatalogo();
 
