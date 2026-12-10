@@ -856,6 +856,85 @@ body.lock .nv-barra { display: none; }
   .sl-num { font-size: 1.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sl-txt > *, .sl-card.entra { animation: none; } }
+
+/* ===== Menú de íconos del botón central ===== */
+.lz-fondo { position: fixed; inset: 0; z-index: 44; background: rgba(20,14,10,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.lz { position: fixed; left: 10px; right: 10px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 45; max-width: 460px; margin: 0 auto; background: #fff; border-radius: 26px; padding: 16px 14px 14px; box-shadow: 0 20px 50px rgba(0,0,0,.3); transform-origin: 50% 100%; animation: lz-in .28s cubic-bezier(.2,.9,.25,1.15) both; }
+.lz[hidden], .lz-fondo[hidden] { display: none; }
+@keyframes lz-in { from { opacity: 0; transform: translateY(24px) scale(.9); } to { opacity: 1; transform: none; } }
+.lz-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 6px 12px; border-bottom: 1px solid #f1f1f1; margin-bottom: 12px; }
+.lz-logo { width: 108px; height: 40px; }
+.lz-club { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--cafe); color: #fff; text-decoration: none; font-size: .72rem; font-weight: 500; }
+.lz-club svg { width: 15px; height: 15px; color: #ffb08f; }
+.lz-grid, .lz-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 4px; }
+.lz-t { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 8px 2px; border: 0; background: none; text-decoration: none; color: #333; cursor: pointer; border-radius: 16px; font: inherit; animation: lz-t .4s cubic-bezier(.2,.9,.25,1.2) both; }
+.lz-t:nth-child(1){animation-delay:.03s}.lz-t:nth-child(2){animation-delay:.06s}.lz-t:nth-child(3){animation-delay:.09s}.lz-t:nth-child(4){animation-delay:.12s}.lz-t:nth-child(5){animation-delay:.15s}.lz-t:nth-child(6){animation-delay:.18s}.lz-t:nth-child(7){animation-delay:.21s}.lz-t:nth-child(8){animation-delay:.24s}.lz-t:nth-child(9){animation-delay:.27s}.lz-t:nth-child(10){animation-delay:.3s}
+@keyframes lz-t { from { opacity: 0; transform: translateY(12px) scale(.85); } to { opacity: 1; transform: none; } }
+.lz-t:active { background: #faf3ef; }
+.lz-i { position: relative; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(145deg, #fff1ea, #fde0d2); color: var(--naranja); box-shadow: inset 0 0 0 1px rgba(232,87,30,.12); }
+.lz-t:first-child .lz-i { background: var(--naranja); color: #fff; }
+.lz-i svg { width: 27px; height: 27px; }
+.lz-i b { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--cafe); color: #fff; font: 600 .66rem/20px var(--font-display); }
+.lz-i b[data-n="0"] { display: none; }
+.lz-n { font-size: .7rem; line-height: 1.2; text-align: center; font-weight: 500; letter-spacing: .01em; max-width: 92px; }
+.lz-volver { border: 0; background: none; color: var(--naranja); font: 600 .85rem var(--font-display); padding: 2px 6px 10px; cursor: pointer; }
+.lz-sub[hidden] { display: none; }
+.nv-centro { transition: transform .25s, background .25s; }
+.nv-centro[aria-expanded="true"] { background: var(--naranja) !important; transform: rotate(45deg); }
+body.lz-abierto .nv-barra { display: grid !important; }
+@media (min-width: 900px) { .lz, .lz-fondo { display: none !important; } }
+.nv-barra { z-index: 46 !important; }
+
+/* Menú de íconos en gris, como la barra de abajo */
+.lz-i { background: #f3f3f3 !important; color: #555 !important; box-shadow: inset 0 0 0 1px #e8e8e8 !important; }
+.lz-t:first-child .lz-i, #lz-cats .lz-t:first-child .lz-i { background: #f3f3f3 !important; color: #555 !important; }
+.lz-t:active .lz-i, .lz-t:hover .lz-i { background: #2f2f2f !important; color: #fff !important; }
+.lz-t:active { background: none !important; }
+.lz-n { color: #555; }
+.lz-i b { background: #2f2f2f !important; }
+.lz-club { background: #2f2f2f !important; }
+.lz-club svg { color: #fff !important; }
+.lz-volver { color: #555 !important; }
+.nv-centro[aria-expanded="true"] { background: #2f2f2f !important; }
+
+/* Animación de aparición del menú de íconos */
+.lz { animation: lz-abre .5s cubic-bezier(.22,1,.36,1) both !important; }
+@keyframes lz-abre {
+  0% { opacity: 0; clip-path: circle(0% at 50% 112%); transform: translateY(30px); }
+  60% { opacity: 1; }
+  100% { opacity: 1; clip-path: circle(150% at 50% 112%); transform: none; }
+}
+.lz.cierra { animation: lz-cierra .28s cubic-bezier(.5,0,.75,0) both !important; }
+@keyframes lz-cierra { to { opacity: 0; clip-path: circle(0% at 50% 112%); transform: translateY(30px); } }
+.lz-fondo { animation: lz-fondo-in .35s ease both; }
+.lz-fondo.cierra { animation: lz-fondo-out .28s ease both; }
+@keyframes lz-fondo-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lz-fondo-out { to { opacity: 0; } }
+.lz-cab > * { animation: lz-cab .5s cubic-bezier(.22,1,.36,1) .12s both; }
+.lz-cab > :last-child { animation-delay: .18s; }
+@keyframes lz-cab { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.lz-t { animation: lz-pop .55s cubic-bezier(.34,1.56,.64,1) both !important; }
+.lz-t .lz-i { animation: lz-gira .7s cubic-bezier(.34,1.56,.64,1) both; animation-delay: inherit; }
+.lz-t .lz-n { animation: lz-txt .4s ease both; }
+@keyframes lz-pop { 0% { opacity: 0; transform: translateY(34px) scale(.4); } 100% { opacity: 1; transform: none; } }
+@keyframes lz-gira { 0% { transform: rotate(-25deg); } 100% { transform: none; } }
+@keyframes lz-txt { from { opacity: 0; } to { opacity: 1; } }
+.lz-t:nth-child(1), .lz-t:nth-child(1) .lz-i { animation-delay: .10s !important; } .lz-t:nth-child(1) .lz-n { animation-delay: .30s !important; }
+.lz-t:nth-child(2), .lz-t:nth-child(2) .lz-i { animation-delay: .14s !important; } .lz-t:nth-child(2) .lz-n { animation-delay: .34s !important; }
+.lz-t:nth-child(3), .lz-t:nth-child(3) .lz-i { animation-delay: .18s !important; } .lz-t:nth-child(3) .lz-n { animation-delay: .38s !important; }
+.lz-t:nth-child(4), .lz-t:nth-child(4) .lz-i { animation-delay: .22s !important; } .lz-t:nth-child(4) .lz-n { animation-delay: .42s !important; }
+.lz-t:nth-child(5), .lz-t:nth-child(5) .lz-i { animation-delay: .26s !important; } .lz-t:nth-child(5) .lz-n { animation-delay: .46s !important; }
+.lz-t:nth-child(6), .lz-t:nth-child(6) .lz-i { animation-delay: .30s !important; } .lz-t:nth-child(6) .lz-n { animation-delay: .50s !important; }
+.lz-t:nth-child(7), .lz-t:nth-child(7) .lz-i { animation-delay: .34s !important; } .lz-t:nth-child(7) .lz-n { animation-delay: .54s !important; }
+.lz-t:nth-child(8), .lz-t:nth-child(8) .lz-i { animation-delay: .38s !important; } .lz-t:nth-child(8) .lz-n { animation-delay: .58s !important; }
+.lz-t:nth-child(9), .lz-t:nth-child(9) .lz-i { animation-delay: .42s !important; } .lz-t:nth-child(9) .lz-n { animation-delay: .62s !important; }
+.lz-t:nth-child(10), .lz-t:nth-child(10) .lz-i { animation-delay: .46s !important; } .lz-t:nth-child(10) .lz-n { animation-delay: .66s !important; }
+#lz-cats .lz-t:nth-child(n) { animation-delay: calc(var(--k, 0) * 40ms) !important; }
+.lz-sub:not([hidden]) .lz-volver { animation: lz-cab .35s ease both; }
+.nv-centro svg { transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.nv-centro[aria-expanded="true"] { transform: none !important; }
+.nv-centro[aria-expanded="true"] svg { transform: rotate(135deg) scale(.85); }
+@media (prefers-reduced-motion: reduce) { .lz, .lz-t, .lz-t .lz-i, .lz-cab > * { animation: none !important; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1119,10 +1198,16 @@ body.lock .nv-barra { display: none; }
     <div class="visor-pie"><b id="visor-nombre"></b><span id="visor-n"></span></div>
   </div>
 </div>
+<div class="lz-fondo" id="lz-fondo" hidden></div>
+<div class="lz" id="lz" hidden role="dialog" aria-label="Menú de accesos">
+  <div class="lz-cab"><span class="nv-logo lz-logo" role="img" aria-label="Muebles Ideal"></span><a class="lz-club" href="#ofertas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>Club Muebles Ideal</a></div>
+  <div class="lz-grid" id="lz-grid"><button type="button" class="lz-t" data-lz="tienda"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg></span><span class="lz-n">Tienda por categorías</span></button><button type="button" class="lz-t" data-lz="productos"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v5M21 13v5M3 16h18M5 13V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M5 13h14"/></svg></span><span class="lz-n">Productos</span></button><a class="lz-t" href="#nosotros"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 21v-4h3v4M14 13h3M14 17h3"/></svg></span><span class="lz-n">¿Quiénes somos?</span></a><a class="lz-t" href="#envios"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><span class="lz-n">Envíos a todo el país</span></a><a class="lz-t" href="#proceso"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M12 8l4 4"/></svg></span><span class="lz-n">Cómo trabajamos</span></a><a class="lz-t" href="#contacto"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span class="lz-n">Contáctanos</span></a><a class="lz-t" href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13h3v5H5a1 1 0 0 1-1-1zM20 13h-3v5h2a1 1 0 0 0 1-1z"/><path d="M17 18c0 2-2 3-5 3"/></svg></span><span class="lz-n">Atención al cliente</span></a><button type="button" class="lz-t" data-lz="carrito"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><b id="lz-carrito-n" data-n="0">0</b></span><span class="lz-n">Mi carrito</span></button><a class="lz-t" href="https://www.instagram.com/camas_ideal2020/" target="_blank" rel="noopener"><span class="lz-i"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span class="lz-n">Instagram</span></a></div>
+  <div class="lz-sub" id="lz-sub" hidden><button type="button" class="lz-volver" id="lz-volver">‹ Volver</button><div class="lz-cats" id="lz-cats"></div></div>
+</div>
 <nav class="nv-barra" aria-label="Accesos rápidos">
   <a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg><span>Inicio</span></a>
   <button type="button" id="nv-buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar</span></button>
-  <button type="button" class="nv-centro" data-nv-cat="todos" aria-label="Catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="6" r="1.9"/><circle cx="12" cy="6" r="1.9"/><circle cx="18" cy="6" r="1.9"/><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/><circle cx="6" cy="18" r="1.9"/><circle cx="12" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9"/></g></svg></button>
+  <button type="button" class="nv-centro" id="nv-centro" aria-label="Abrir menú de accesos" aria-expanded="false" aria-controls="lz"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="6" r="1.9"/><circle cx="12" cy="6" r="1.9"/><circle cx="18" cy="6" r="1.9"/><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/><circle cx="6" cy="18" r="1.9"/><circle cx="12" cy="18" r="1.9"/><circle cx="18" cy="18" r="1.9"/></g></svg></button>
   <button type="button" id="nv-barra-carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/></svg><b id="nv-barra-n" data-n="0">0</b><span>Carrito</span></button>
   <a href="https://wa.me/584149442672?text=Hola%20Muebles%20Ideal%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 </nav>
@@ -1404,6 +1489,7 @@ const MENU_CATS = [
   ["muebles", "Muebles", p => p.cat === "muebles" || p.cat === "centros-entretenimiento"]
 ];
 const catCliente = p => ((MENU_CATS.find(([, , f]) => f(p)) || [, (catDe(p) || { nombre: "Muebles" }).nombre])[1]);
+const CAT_ICO = {"camas": "<path d=\"M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3\"/><circle cx=\"7\" cy=\"11.5\" r=\"1.8\"/>", "camas-duplex": "<path d=\"M4 3v18M20 3v18M4 8h16M4 16h16M4 12h16\"/>", "sofa-cama": "<path d=\"M3 17v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 15h18M7 10V7h10v3\"/>", "sofa": "<path d=\"M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3\"/><path d=\"M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2zM5 17v2M19 17v2\"/>", "sofa-modular": "<path d=\"M3 9h7v5H3zM10 9h7v5h-7zM14 14h7v5h-7zM3 14h11v5H3z\"/>", "poltronas": "<path d=\"M6 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6\"/><path d=\"M4 12a2 2 0 0 1 2 2h12a2 2 0 0 1 2-2v6H4zM6 18v2M18 18v2\"/>", "baul": "<path d=\"M3 10h18v9H3zM3 10a9 4 0 0 1 18 0M12 12v3\"/>", "comedores": "<path d=\"M3 10h18M6 10v9M18 10v9M9 6h6\"/><path d=\"M12 6v4\"/>", "mesas-centro": "<path d=\"M3 11h18v2H3zM6 13v6M18 13v6\"/>", "muebles": "<path d=\"M3 5h18v11H3zM8 20h8M12 16v4\"/>"};
 const MENU_F = Object.fromEntries(MENU_CATS.map(([k, , f]) => [k, f]));
 const porCat = f => f === "todos" ? ordenadosLista() : ordenadosLista().filter(p => MENU_F[f] ? MENU_F[f](p) : LINEAS[f] ? p.linea === f : p.cat === f);
 let filtroActual = "todos";
@@ -2496,6 +2582,40 @@ girarAro = function(){ pintarSl(true); };
   clearInterval(ARO.t);
   ARO.t = setInterval(() => { if (document.hidden || Date.now() - ARO.pausa < 9000 || !modal.hidden || !panel.hidden || !$("visor").hidden) return; avanzarSl(1); }, 6000);
 })();
+
+/* ===== Botón central: menú con íconos ===== */
+function lanzador(on){
+  const lz = $("lz"), f = $("lz-fondo");
+  if (!on) {
+    if (lz.hidden) return;
+    $("nv-centro").setAttribute("aria-expanded", false);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { lz.hidden = f.hidden = true; return; }
+    lz.classList.add("cierra"); f.classList.add("cierra");
+    clearTimeout(lanzador.t); lanzador.t = setTimeout(() => { lz.hidden = f.hidden = true; lz.classList.remove("cierra"); f.classList.remove("cierra"); }, 270);
+    return;
+  }
+  clearTimeout(lanzador.t); lz.classList.remove("cierra"); f.classList.remove("cierra");
+  lz.hidden = false; f.hidden = false;
+  [...$("lz-grid").children].forEach(t => { t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; });
+  $("nv-centro").setAttribute("aria-expanded", on);
+  if (on) { $("lz-grid").hidden = false; $("lz-sub").hidden = true; const n = totalPiezas(); $("lz-carrito-n").textContent = n; $("lz-carrito-n").dataset.n = n; }
+}
+$("nv-centro").addEventListener("click", () => lanzador($("lz").hidden));
+$("lz-fondo").addEventListener("click", () => lanzador(false));
+$("lz").querySelectorAll("a").forEach(a => a.addEventListener("click", () => lanzador(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("lz").hidden) lanzador(false); });
+function pintarLzCats(){
+  $("lz-cats").innerHTML = MENU_CATS.map(([k, n], j) => `<button type="button" class="lz-t" style="--k:${j}" data-nv-cat="${k}"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CAT_ICO[k] || ""}</svg></span><span class="lz-n">${escHtml(n)}</span></button>`).join("");
+  $("lz-cats").querySelectorAll("[data-nv-cat]").forEach(b => b.addEventListener("click", () => lanzador(false)));
+}
+$("lz").addEventListener("click", e => {
+  const b = e.target.closest("[data-lz]"); if (!b) return;
+  const k = b.dataset.lz;
+  if (k === "tienda") { lanzador(false); verCategoria("todos"); }
+  if (k === "carrito") { lanzador(false); abrirPedido(); }
+  if (k === "productos") { pintarLzCats(); $("lz-grid").hidden = true; $("lz-sub").hidden = false; }
+});
+$("lz-volver").addEventListener("click", () => { $("lz-grid").hidden = false; $("lz-sub").hidden = true; });
 pintarFab();
 armar();
 pintarChips(); filtrar(filtroActual); try { pintarMenuCats(); } catch (e) {}
