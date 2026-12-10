@@ -935,6 +935,37 @@ body.lz-abierto .nv-barra { display: grid !important; }
 .nv-centro[aria-expanded="true"] { transform: none !important; }
 .nv-centro[aria-expanded="true"] svg { transform: rotate(135deg) scale(.85); }
 @media (prefers-reduced-motion: reduce) { .lz, .lz-t, .lz-t .lz-i, .lz-cab > * { animation: none !important; } }
+
+/* Catálogo completo en el teléfono: encabezado compacto + menú de categorías */
+.pc-hamb, .pc-cat { display: none; }
+.pc-lista[hidden] { display: none; }
+@media (max-width: 759px) {
+  .panel-top { padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px !important; transition: padding .25s; }
+  .panel-head { gap: 10px !important; margin-bottom: 10px !important; }
+  .panel-head img, .panel-head .eyebrow { display: none !important; }
+  .panel-head h2 { font-size: 1.05rem !important; line-height: 1.1; }
+  .pc-cat { display: block; font-size: .78rem; color: var(--naranja); margin-top: 2px; }
+  .pc-hamb { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #e6e6e6; background: #fff; color: #333; cursor: pointer; }
+  .pc-hamb svg { width: 22px; height: 22px; }
+  .pc-hamb[aria-expanded="true"] { background: #2f2f2f; color: #fff; border-color: #2f2f2f; }
+  .panel-close { width: 40px !important; height: 40px !important; }
+  .panel .filters { margin: 0 !important; display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 10px !important; }
+  .panel .filters .chip { display: none !important; }
+  .panel .nv-q { flex: 1 1 auto !important; margin: 0 !important; padding: 10px 14px !important; font-size: 16px; min-width: 0; }
+  .panel .filters .count { flex: none; font-size: .75rem; white-space: nowrap; margin: 0 !important; }
+  .panel-body { padding-top: 16px !important; }
+  .panel-top.compacto .filters { display: none !important; }
+  .panel-top.compacto { padding-bottom: 8px !important; }
+  .panel-top.compacto .panel-head { margin-bottom: 0 !important; }
+  .pc-lista { position: absolute; left: 12px; right: 12px; top: calc(100% + 6px); z-index: 5; max-height: 62vh; overflow-y: auto; background: #fff; border-radius: 18px; box-shadow: 0 18px 40px rgba(0,0,0,.22); padding: 8px; animation: pc-in .28s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes pc-in { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+  .pc-lista button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 12px; border: 0; background: none; border-radius: 12px; font: 500 .92rem var(--font-display); color: #333; text-align: left; cursor: pointer; animation: lz-txt .3s ease both; }
+  .pc-lista button .lz-i { width: 38px; height: 38px; border-radius: 11px; animation: none; }
+  .pc-lista button .lz-i svg { width: 20px; height: 20px; }
+  .pc-lista button small { margin-left: auto; color: #999; font-weight: 400; }
+  .pc-lista button[aria-pressed="true"] { background: #f3f3f3; }
+  .pc-lista button[aria-pressed="true"] .lz-i { background: #2f2f2f !important; color: #fff !important; }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1258,8 +1289,9 @@ body.lz-abierto .nv-barra { display: grid !important; }
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-t" hidden>
   <div class="panel-top">
     <div class="panel-head">
+      <button type="button" class="pc-hamb" id="pc-hamb" aria-expanded="false" aria-controls="pc-lista" aria-label="Elegir categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <img src="logo-mark.png" alt="" width="40" height="37">
-      <div><span class="eyebrow">Muebles Ideal</span><h2 id="panel-t">Catálogo completo</h2></div>
+      <div><span class="eyebrow">Muebles Ideal</span><h2 id="panel-t">Catálogo completo</h2><span class="pc-cat" id="pc-cat">Todos</span></div>
       <button class="close panel-close" id="panel-close" aria-label="Cerrar catálogo">×</button>
     </div>
     <div class="filters" role="group" aria-label="Filtrar catálogo completo">
@@ -1267,6 +1299,7 @@ body.lz-abierto .nv-barra { display: grid !important; }
       <div id="chips-panel" style="display:contents"></div>
       <span class="count" id="panel-count"></span>
     </div>
+    <div class="pc-lista" id="pc-lista" hidden></div>
   </div>
   <div class="panel-body"><div class="grid" id="grid-panel"></div></div>
 </div>
@@ -2616,6 +2649,21 @@ $("lz").addEventListener("click", e => {
   if (k === "productos") { pintarLzCats(); $("lz-grid").hidden = true; $("lz-sub").hidden = false; }
 });
 $("lz-volver").addEventListener("click", () => { $("lz-grid").hidden = false; $("lz-sub").hidden = true; });
+
+/* Catálogo completo: menú de categorías (☰) y encabezado que se encoge al bajar */
+function pintarPcLista(){
+  const ops = [["todos", "Todos"], ...MENU_CATS.filter(([k]) => porCat(k).length).map(([k, n]) => [k, n])];
+  const icoT = '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>';
+  $("pc-lista").innerHTML = ops.map(([k, n], j) => `<button type="button" data-pc="${k}" aria-pressed="${k === filtroActual}" style="animation-delay:${j * 30}ms"><span class="lz-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${k === "todos" ? icoT : CAT_ICO[k] || ""}</svg></span>${escHtml(n)}<small>${porCat(k).length}</small></button>`).join("");
+}
+function menuPc(on){ $("pc-lista").hidden = !on; $("pc-hamb").setAttribute("aria-expanded", on); if (on) pintarPcLista(); }
+$("pc-hamb").addEventListener("click", () => menuPc($("pc-lista").hidden));
+$("pc-lista").addEventListener("click", e => { const b = e.target.closest("[data-pc]"); if (!b) return; menuPc(false); filtroActual = b.dataset.pc; filtrarPanel(b.dataset.pc); panel.scrollTo({ top: 0, behavior: "smooth" }); });
+document.addEventListener("click", e => { if (!$("pc-lista").hidden && !e.target.closest("#pc-lista, #pc-hamb")) menuPc(false); });
+{ const _fp = filtrarPanel; filtrarPanel = function(f){ _fp(f); const m = MENU_CATS.find(([k]) => k === f); $("pc-cat").textContent = m ? m[1] : "Todos"; }; }
+(() => { let y0 = 0; panel.addEventListener("scroll", () => { const y = panel.scrollTop, top = panel.querySelector(".panel-top");
+  if (y > y0 + 6 && y > 80) top.classList.add("compacto"); else if (y < y0 - 6 || y < 40) top.classList.remove("compacto");
+  y0 = y; }, { passive: true }); })();
 pintarFab();
 armar();
 pintarChips(); filtrar(filtroActual); try { pintarMenuCats(); } catch (e) {}
